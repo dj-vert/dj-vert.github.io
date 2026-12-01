@@ -5,328 +5,281 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <!-- ✏️ 링크 공유 시 보이는 제목/설명 -->
-<title>DJ 원데이 클래스 | 단 1시간, 나만의 믹스셋</title>
-<meta name="description" content="신도림역 도보 7분 개인 작업실. Pioneer XDJ-XZ로 배우는 1:1 DJ 원데이 클래스. 완전 초보 환영.">
-<meta property="og:title" content="DJ 원데이 클래스 | 단 1시간, 나만의 믹스셋">
-<meta property="og:description" content="신도림역 도보 7분 · 1:1 레슨 · 완전 초보 환영 · 1인 50,000원">
+<title>DJ VERT · One Day DJ Class</title>
+<meta name="description" content="신도림역 도보 7분 개인 스튜디오. Pioneer XDJ-XZ로 배우는 1:1 DJ 원데이 클래스. 단 1시간 만에 나만의 미니 믹스셋 완성!">
+<meta property="og:title" content="DJ VERT · One Day DJ Class">
+<meta property="og:description" content="단 1시간 만에 나만의 미니 믹스셋 완성! · 1:1 레슨 · 완전 초보 환영 · 1인 50,000원">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#0d0718">
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 
 <style>
-  :root{
-    --bg:#0b0b0c;
-    --panel:#141416;
-    --line:#26262a;
-    --text:#f2f2f0;
-    --muted:#9a9a9f;
-    --acid:#c6ff3d;      /* 포인트 색 — 바꾸고 싶으면 여기만 수정 */
-    --acid-ink:#0b0b0c;
-    --hot:#ff4d8d;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);color:var(--text);
-    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-    line-height:1.6;-webkit-font-smoothing:antialiased;
-    padding-bottom:96px;
-  }
-  .wrap{max-width:520px;margin:0 auto;padding:0 20px}
-  a{color:inherit}
+:root{
+  --bg:#0d0718;
+  --panel:rgba(255,255,255,.05);
+  --line:rgba(255,255,255,.1);
+  --text:#f6f1ff;
+  --muted:#a99cc4;
+  --p:#8b5cff;   /* 퍼플 */
+  --k:#ff3ea5;   /* 핑크 */
+  --c:#3ee0ff;   /* 시안 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{
+  font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:110px;
+  background-image:radial-gradient(70% 35% at 100% 0%,rgba(139,92,255,.4),transparent),radial-gradient(60% 30% at 0% 45%,rgba(255,62,165,.16),transparent);
+}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 
-  /* ---------- HERO ---------- */
-  .hero{position:relative;overflow:hidden;padding:56px 0 40px;border-bottom:1px solid var(--line)}
-  .tag{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--acid);border:1px solid var(--acid);border-radius:999px;padding:6px 12px;
-  }
-  .tag .dot{width:7px;height:7px;border-radius:50%;background:var(--acid);animation:blink 1.2s infinite}
-  @keyframes blink{50%{opacity:.2}}
-  h1{
-    font-size:clamp(56px,17vw,88px);line-height:.9;font-weight:900;letter-spacing:-.04em;
-    margin:22px 0 18px;
-  }
-  h1 .outline{color:transparent;-webkit-text-stroke:2px var(--text)}
-  h1 .acid{color:var(--acid)}
-  .lead{font-size:20px;font-weight:700;letter-spacing:-.02em}
-  .lead em{font-style:normal;color:var(--acid)}
-  .sub{color:var(--muted);margin-top:8px;font-size:15px}
+/* ---------- 앨범 커버 ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:700}
+.cover-wrap{position:relative;margin-top:6px}
+.cover{position:relative;z-index:2;width:80%;aspect-ratio:1;border-radius:6px;overflow:hidden;
+  background:linear-gradient(135deg,#2a1450,#120a24 60%,#3a0f33);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,7,24,.85),transparent 60%)}
+.cover .ttl{position:absolute;left:18px;bottom:16px;right:18px}
+.cover .ttl b{display:block;font-size:46px;line-height:.9;font-weight:900;letter-spacing:-.04em;background:linear-gradient(90deg,#fff,var(--k) 60%,var(--p));-webkit-background-clip:text;color:transparent}
+.cover .ttl span{font-size:11px;letter-spacing:.24em;color:#d9ccf5;font-weight:700}
+.cover .badge{position:absolute;top:14px;right:14px;font-size:10px;font-weight:900;letter-spacing:.14em;border:1px solid rgba(255,255,255,.5);padding:4px 7px;border-radius:3px}
+.lp{position:absolute;z-index:1;top:5%;right:-14%;width:72%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,var(--k) 0 13%,#0d0718 13% 15%,transparent 15%),repeating-radial-gradient(circle,#1a1226 0 2px,#0f0a18 2px 4px);
+  box-shadow:0 0 50px rgba(139,92,255,.5);animation:spin 7s linear infinite}
+.meta{display:flex;justify-content:space-between;align-items:flex-end;margin:22px 0 6px}
+.meta h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.meta p{font-size:13px;color:var(--muted)}
+.meta .yr{font-size:12px;color:var(--muted);text-align:right}
+.lead{font-size:16px;color:#ddd2f3;margin-top:10px}
+.lead em{font-style:normal;color:var(--c);font-weight:700}
 
-  /* 회전하는 레코드 */
-  .vinyl{
-    position:absolute;right:-90px;top:30px;width:230px;height:230px;border-radius:50%;
-    background:
-      radial-gradient(circle,var(--acid) 0 14%,var(--bg) 14% 16%,transparent 16%),
-      repeating-radial-gradient(circle,#1b1b1e 0 2px,#111113 2px 4px);
-    box-shadow:0 0 0 1px var(--line);
-    animation:spin 6s linear infinite;opacity:.9;z-index:-1;
-  }
-  .vinyl::after{content:"";position:absolute;inset:47%;border-radius:50%;background:var(--bg)}
-  @keyframes spin{to{transform:rotate(360deg)}}
+/* 플레이어 */
+.player{margin:22px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px}
+.play{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--k));display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(255,62,165,.45)}
+.play::after{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.np{flex:1;min-width:0}
+.np small{font-size:10px;letter-spacing:.2em;color:var(--c);font-weight:800}
+.np div{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:3px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:38%;background:linear-gradient(90deg,var(--c),var(--k))}
 
-  /* 이퀄라이저 바 */
-  .eq{display:flex;align-items:flex-end;gap:4px;height:28px;margin-top:28px}
-  .eq span{width:6px;background:var(--acid);border-radius:2px;animation:eq 1s ease-in-out infinite}
-  .eq span:nth-child(2n){animation-duration:.8s;background:var(--hot)}
-  .eq span:nth-child(3n){animation-duration:1.3s}
-  .eq span:nth-child(4n){animation-duration:.6s}
-  @keyframes eq{0%,100%{height:20%}50%{height:100%}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* ---------- 섹션 공통 ---------- */
+section{padding:44px 0 8px}
+.side{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.side .s{font-size:11px;font-weight:900;letter-spacing:.2em;color:var(--bg);background:linear-gradient(90deg,var(--c),var(--p));padding:4px 8px;border-radius:3px}
+.side h2{font-size:22px;font-weight:800;letter-spacing:-.03em}
 
-  /* ---------- SECTIONS ---------- */
-  section{padding:40px 0;border-bottom:1px solid var(--line)}
-  .label{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
-  h2{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-bottom:20px}
+/* 트랙리스트 */
+.tracks{list-style:none;counter-reset:t}
+.tracks li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.tracks li::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted)}
+.tracks b{font-size:16px;letter-spacing:-.01em}
+.tracks p{font-size:13px;color:var(--muted);margin-top:1px}
+.tracks .dur{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--c)}
+.total{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:12px 0;letter-spacing:.1em}
 
-  /* 가격 카드 */
-  .price{
-    background:var(--acid);color:var(--acid-ink);border-radius:20px;padding:24px;
-    display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
-  }
-  .price .k{font-size:14px;font-weight:700;opacity:.75}
-  .price .v{font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1}
-  .price .v small{font-size:20px;font-weight:800}
-  .price .note{font-size:13px;font-weight:700;text-align:right;opacity:.8}
+/* 라이너 노트 */
+.liner{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px 18px}
+.liner .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.liner .row:last-child{border-bottom:none}
+.liner .row span{color:var(--muted);font-size:13px}
+.liner .row b{text-align:right;font-weight:700}
+.liner .row b small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.price{margin-top:12px;border-radius:18px;padding:20px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,var(--p),var(--k));box-shadow:0 10px 40px rgba(255,62,165,.28)}
+.price .v{font-size:36px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.price .v small{font-size:16px}
+.price .k{font-size:12px;font-weight:700;opacity:.85;letter-spacing:.06em}
+.price .note{font-size:12px;font-weight:700;text-align:right;opacity:.92}
+.account{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.account small{display:block;font-size:12px;color:var(--muted)}
+.account b{font-family:ui-monospace,Menlo,monospace;font-size:15px}
 
-  /* 정보 그리드 */
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-  .cell{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-  .cell.wide{grid-column:1/-1}
-  .cell .k{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:4px}
-  .cell .v{font-size:17px;font-weight:800;letter-spacing:-.02em}
-  .cell .d{font-size:13px;color:var(--muted);margin-top:2px}
+/* 아티스트 */
+.artist{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}
+.avatar{aspect-ratio:1;border-radius:50%;padding:3px;background:conic-gradient(var(--p),var(--k),var(--c),var(--p))}
+.avatar div{width:100%;height:100%;border-radius:50%;background:#1a1030 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#6b5690}
+.artist h3{font-size:24px;font-weight:900;letter-spacing:-.03em}
+.artist .g{font-size:12px;color:var(--c);letter-spacing:.12em;font-weight:700}
+.artist p{font-size:14px;color:#d5c9ee;margin-top:6px}
+.links{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
 
-  /* 이런 분께 */
-  .points{list-style:none;display:grid;gap:10px}
-  .points li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:600}
-  .points li b{color:var(--acid);font-weight:900;min-width:22px}
+/* 갤러리 (가로 스와이프) */
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip .ph{flex:none;width:72%;aspect-ratio:4/5;scroll-snap-align:start;border-radius:14px;border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(135deg,rgba(139,92,255,.25),rgba(255,62,165,.12));display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.24em;color:#8e7bb3;font-weight:900}
+.strip .ph img{width:100%;height:100%;object-fit:cover}
 
-  /* FAQ */
-  details{border-bottom:1px solid var(--line)}
-  details:first-of-type{border-top:1px solid var(--line)}
-  summary{
-    list-style:none;cursor:pointer;padding:18px 32px 18px 0;position:relative;
-    font-weight:700;font-size:16px;letter-spacing:-.01em;
-  }
-  summary::-webkit-details-marker{display:none}
-  summary::after{
-    content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);
-    font-size:24px;font-weight:400;color:var(--acid);transition:transform .2s;
-  }
-  details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
-  details p{color:#c9c9cc;padding:0 0 20px;font-size:15px}
-  details p b{color:var(--text)}
+/* FAQ */
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:16px 28px 16px 0;position:relative;font-weight:700;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:300;color:var(--k);transition:transform .2s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{color:#cfc4e6;font-size:14px;padding:0 0 18px}
 
-  /* 장소 */
-  .addr{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-  .addr .v{font-weight:800;font-size:17px}
-  .addr .d{color:var(--muted);font-size:14px;margin-top:4px}
-  .btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    padding:11px 14px;border-radius:12px;border:1px solid var(--line);
-    background:#1c1c1f;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;color:var(--text);
-  }
-  .btn:active{transform:scale(.98)}
+.addr{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.addr b{font-size:16px}
+.addr p{font-size:13px;color:var(--muted);margin-top:4px}
+footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.2em}
 
-  /* 계좌 */
-  .account{display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .account .v{font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:700}
+/* 하단 고정 예약 버튼 */
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.cta{display:flex;align-items:center;justify-content:space-between;max-width:480px;margin:0 auto;height:58px;padding:0 8px 0 22px;border-radius:999px;background:linear-gradient(90deg,var(--p),var(--k));box-shadow:0 8px 30px rgba(255,62,165,.4);font-weight:900;font-size:16px}
+.cta i{font-style:normal;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:16px}
 
-  /* 하단 고정 CTA */
-  .cta-bar{
-    position:fixed;left:0;right:0;bottom:0;z-index:10;
-    padding:12px 20px calc(12px + env(safe-area-inset-bottom));
-    background:linear-gradient(to top,var(--bg) 70%,transparent);
-  }
-  .cta{
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    max-width:480px;margin:0 auto;height:56px;border-radius:16px;
-    background:var(--acid);color:var(--acid-ink);text-decoration:none;
-    font-size:17px;font-weight:900;letter-spacing:-.02em;
-    box-shadow:0 8px 30px rgba(198,255,61,.25);
-  }
-  footer{padding:32px 0;color:var(--muted);font-size:13px;text-align:center}
-
-  .toast{
-    position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);
-    background:var(--text);color:var(--bg);font-weight:700;font-size:14px;
-    padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:20;
-  }
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 
-<!-- ============ HERO ============ -->
-<header class="hero">
-  <div class="vinyl" aria-hidden="true"></div>
-  <div class="wrap">
-    <span class="tag"><span class="dot"></span>1 Day Class</span>
-    <h1>
-      <span class="outline">ONE</span><br>
-      <span class="acid">DAY</span><br>
-      DJ.
-    </h1>
-    <!-- ✏️ 메인 문구 -->
-    <p class="lead">단 <em>1시간</em> 만에<br>나만의 미니 믹스셋 완성!</p>
-    <p class="sub">음악을 전혀 몰라도 괜찮아요. 장비 만지는 법부터 첫 믹스까지.</p>
-    <div class="eq" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span><span></span>
+<!-- ============ 앨범 커버 ============ -->
+<header class="wrap">
+  <div class="top"><span>DJ VERT</span><span>VOL.01 · 2026</span></div>
+  <div class="cover-wrap">
+    <div class="lp" aria-hidden="true"></div>
+    <div class="cover">
+      <!-- ✏️ 대표 사진: 저장소에 사진을 올리고 아래 주석을 풀어 파일명만 바꾸면 돼요 -->
+      <!-- <img src="../images/cover.jpg" alt="DJ VERT"> -->
+      <div class="shade"></div>
+      <span class="badge">1:1 SESSION</span>
+      <div class="ttl"><span>DJ VERT PRESENTS</span><b>ONE<br>DAY<br>CLASS</b></div>
     </div>
   </div>
+  <div class="meta">
+    <div><h1>One Day DJ Class</h1><p>DJ VERT · 신도림 스튜디오</p></div>
+    <div class="yr">4 tracks<br>60 min</div>
+  </div>
+  <!-- ✏️ 메인 문구 -->
+  <p class="lead">단 <em>1시간</em> 만에 나만의 미니 믹스셋 완성!</p>
+
+  <!-- ✏️ 믹스셋 링크: href에 사운드클라우드/유튜브 주소를 넣으면 돼요 -->
+  <a class="player" href="https://instagram.com/dj_vert" target="_blank" rel="noopener">
+    <div class="play"></div>
+    <div class="np">
+      <small>NOW PLAYING</small>
+      <div>DJ VERT — Studio Mix</div>
+      <div class="bar"><i></i></div>
+    </div>
+  </a>
 </header>
 
 <main class="wrap">
 
-  <!-- ============ 수강 정보 ============ -->
+  <!-- ============ 트랙리스트 (60분 진행) ============ -->
   <section>
-    <div class="label">Class Info</div>
-    <h2>수강 안내</h2>
+    <div class="side"><span class="s">SIDE A</span><h2>60분 트랙리스트</h2></div>
+    <!-- ✏️ 수업 순서 -->
+    <ol class="tracks">
+      <li><div><b>장비와 친해지기</b><p>XDJ-XZ 구성, 볼륨·EQ·필터</p></div><span class="dur">15:00</span></li>
+      <li><div><b>비트 맞추기</b><p>두 곡의 박자를 맞추는 비트매칭</p></div><span class="dur">20:00</span></li>
+      <li><div><b>곡 이어 붙이기</b><p>자연스러운 트랜지션</p></div><span class="dur">15:00</span></li>
+      <li><div><b>나만의 미니 믹스셋</b><p>처음부터 끝까지 직접 플레이</p></div><span class="dur">10:00</span></li>
+    </ol>
+    <div class="total"><span>TOTAL</span><span class="mono">60:00 (최대 90:00)</span></div>
+  </section>
 
+  <!-- ============ 수강 안내 ============ -->
+  <section>
+    <div class="side"><span class="s">LINER NOTES</span><h2>수강 안내</h2></div>
+    <div class="liner">
+      <div class="row"><span>장비</span><b>Pioneer DJ XDJ-XZ</b></div>
+      <div class="row"><span>방식</span><b>1:1 레슨<small>최대 2:1 가능</small></b></div>
+      <div class="row"><span>일시</span><b>협의<small>유동적 조정 가능</small></b></div>
+      <div class="row"><span>준비물</span><b>없음<small>원하는 곡은 USB로</small></b></div>
+    </div>
     <!-- ✏️ 가격 -->
     <div class="price">
-      <div>
-        <div class="k">수강료 · 1인당</div>
-        <div class="v">50,000<small>원</small></div>
-      </div>
+      <div><div class="k">PRICE · 1인</div><div class="v">50,000<small>원</small></div></div>
       <div class="note">2인 동시 수강<br>할인 문의 OK</div>
     </div>
-
-    <div class="grid">
-      <div class="cell">
-        <div class="k">진행 시간</div>
-        <div class="v">60분</div>
-        <div class="d">상황에 따라 최대 90분</div>
-      </div>
-      <div class="cell">
-        <div class="k">진행 방식</div>
-        <div class="v">1:1 레슨</div>
-        <div class="d">최대 2:1 가능</div>
-      </div>
-      <div class="cell">
-        <div class="k">장비</div>
-        <div class="v">XDJ-XZ</div>
-        <div class="d">Pioneer DJ</div>
-      </div>
-      <div class="cell">
-        <div class="k">레슨 일시</div>
-        <div class="v">협의</div>
-        <div class="d">유동적 조정 가능</div>
-      </div>
-      <div class="cell wide">
-        <div class="k">준비물</div>
-        <div class="v">없음</div>
-        <div class="d">틀고 싶은 곡이 있으면 USB에 담아 오시거나 미리 알려주세요</div>
-      </div>
+    <!-- ✏️ 입금 계좌 -->
+    <div class="account">
+      <div><small>수강료 입금 · 카카오뱅크</small><b>3333-38-9603234</b></div>
+      <button class="chip" data-copy="카카오뱅크 3333389603234">복사</button>
     </div>
   </section>
 
-  <!-- ============ 이런 분께 ============ -->
+  <!-- ============ 아티스트 ============ -->
   <section>
-    <div class="label">For You</div>
-    <h2>이런 분께 추천해요</h2>
-    <ul class="points">
-      <li><b>01</b>악기도, 화성학도 몰라서 망설였던 분</li>
-      <li><b>02</b>DJ 장비를 한 번 직접 만져보고 싶은 분</li>
-      <li><b>03</b>친구·연인과 색다른 경험을 하고 싶은 분</li>
-      <li><b>04</b>정규 레슨 전에 맛보기로 시작하고 싶은 분</li>
-    </ul>
+    <div class="side"><span class="s">ARTIST</span><h2>가르치는 사람</h2></div>
+    <div class="artist">
+      <!-- ✏️ 프로필 사진: style="background-image:url(../images/profile.jpg)" 추가 -->
+      <div class="avatar"><div>V</div></div>
+      <div>
+        <!-- ✏️ 장르 / 소개 -->
+        <div class="g">DJ · INSTRUCTOR</div>
+        <h3>DJ VERT</h3>
+        <p>신도림 개인 스튜디오에서 1:1로 DJ를 가르치고 있어요.</p>
+      </div>
+    </div>
+    <div class="links">
+      <a class="chip" href="https://instagram.com/dj_vert" target="_blank" rel="noopener">Instagram</a>
+      <!-- ✏️ 사운드클라우드/유튜브가 생기면 추가 -->
+    </div>
+  </section>
+
+  <!-- ============ 스튜디오 사진 ============ -->
+  <section>
+    <div class="side"><span class="s">BOOKLET</span><h2>스튜디오</h2></div>
+    <!-- ✏️ 사진: PHOTO 글자 대신 <img src="../images/파일명.jpg" alt=""> 넣기 -->
+    <div class="strip">
+      <div class="ph">PHOTO 01</div><div class="ph">PHOTO 02</div><div class="ph">PHOTO 03</div>
+    </div>
   </section>
 
   <!-- ============ FAQ ============ -->
   <section>
-    <div class="label">Q&amp;A</div>
-    <h2>자주 묻는 질문</h2>
-
-    <!-- ✏️ 질문 추가: <details> ~ </details> 묶음을 복사해서 붙여넣기 -->
-    <details>
-      <summary>준비물은 뭐가 필요한가요?</summary>
-      <p><b>없습니다.</b> 플레이하고 싶은 음악이나 장르가 있다면 USB에 담아 오시거나 따로 알려주시면 준비해 둘게요.</p>
-    </details>
-    <details>
-      <summary>음악을 전혀 모르는 완전 초보도 배울 수 있나요?</summary>
-      <p><b>아무것도 몰라도 가능합니다.</b> 악기를 다뤄본 적이 없어도, 화성학을 몰라도 괜찮아요.</p>
-    </details>
-    <details>
-      <summary>클래스가 끝난 뒤에도 추가 수강이나 연습실 이용이 가능한가요?</summary>
-      <p><b>네, 가능합니다.</b> 원데이 클래스 이후 추가 수강을 원하시면 수강료 할인 혜택이 있으니 문의 주세요.</p>
-    </details>
-    <details>
-      <summary>친구나 지인과 함께 레슨도 가능한가요?</summary>
-      <p><b>네, 가능합니다.</b> 2인 동시 수강 시 수강료 할인 혜택이 있으니 별도로 문의해 주세요.</p>
-    </details>
+    <div class="side"><span class="s">SIDE B</span><h2>자주 묻는 질문</h2></div>
+    <!-- ✏️ 질문 추가: <details> ~ </details> 묶음 복사 -->
+    <details><summary>준비물은 뭐가 필요한가요?</summary><p><b>없습니다.</b> 플레이하고 싶은 음악이나 장르가 있다면 USB에 담아 오시거나 미리 알려주시면 준비해 둘게요.</p></details>
+    <details><summary>음악을 전혀 모르는 완전 초보도 배울 수 있나요?</summary><p><b>아무것도 몰라도 가능합니다.</b> 악기를 다뤄본 적이 없어도, 화성학을 몰라도 괜찮아요.</p></details>
+    <details><summary>클래스 후 추가 수강·연습실 이용이 되나요?</summary><p><b>네, 가능합니다.</b> 원데이 클래스 이후 추가 수강 시 수강료 할인 혜택이 있으니 문의 주세요.</p></details>
+    <details><summary>친구나 지인과 함께 들을 수 있나요?</summary><p><b>네, 가능합니다.</b> 2인 동시 수강 시 수강료 할인 혜택이 있으니 별도로 문의해 주세요.</p></details>
   </section>
 
-  <!-- ============ 장소 ============ -->
+  <!-- ============ 오시는 길 ============ -->
   <section>
-    <div class="label">Location</div>
-    <h2>오시는 길</h2>
-    <!-- ✏️ 주소 -->
+    <div class="side"><span class="s">VENUE</span><h2>오시는 길</h2></div>
     <div class="addr">
-      <div class="v">신도림역 도보 7분 · 개인 작업실</div>
-      <div class="d">서울시 영등포구 도신로15다길 32, B01호</div>
-      <div class="d">🚗 인근 공영주차 가능 (1시간 1,000원)</div>
-      <div class="btns">
-        <a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EB%8F%84%EC%8B%A0%EB%A1%9C15%EB%8B%A4%EA%B8%B8%2032">네이버 지도</a>
-        <a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EB%8F%84%EC%8B%A0%EB%A1%9C15%EB%8B%A4%EA%B8%B8%2032">카카오맵</a>
-        <button class="btn" data-copy="서울시 영등포구 도신로15다길 32, B01호">주소 복사</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 신청 방법 ============ -->
-  <section>
-    <div class="label">How to Book</div>
-    <h2>신청 방법</h2>
-    <ul class="points">
-      <li><b>1</b>인스타그램 DM으로 희망 날짜·인원 문의</li>
-      <li><b>2</b>일정 확정 후 수강료 입금</li>
-      <li><b>3</b>당일 작업실로 오시면 끝!</li>
-    </ul>
-
-    <!-- ✏️ 입금 계좌 -->
-    <div class="addr" style="margin-top:12px">
-      <div class="account">
-        <div>
-          <div class="d" style="margin:0 0 2px">수강료 입금 계좌 · 카카오뱅크</div>
-          <div class="v">3333-38-9603234</div>
-        </div>
-        <button class="btn" data-copy="카카오뱅크 3333389603234">복사</button>
+      <b>신도림역 도보 7분 · 개인 작업실</b>
+      <p>서울시 영등포구 도신로15다길 32, B01호</p>
+      <p>인근 공영주차 가능 (1시간 1,000원)</p>
+      <div class="links">
+        <a class="chip" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EB%8F%84%EC%8B%A0%EB%A1%9C15%EB%8B%A4%EA%B8%B8%2032">네이버 지도</a>
+        <a class="chip" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EB%8F%84%EC%8B%A0%EB%A1%9C15%EB%8B%A4%EA%B8%B8%2032">카카오맵</a>
+        <button class="chip" data-copy="서울시 영등포구 도신로15다길 32, B01호">주소 복사</button>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="wrap">© DJ Lesson · 신도림</footer>
+<footer>℗ 2026 DJ VERT · ALL MIXES RESERVED</footer>
 
-<!-- 하단 고정 신청 버튼 -->
-<div class="cta-bar">
-  <a class="cta" data-dm target="_blank" rel="noopener" href="#">📩 인스타 DM으로 신청하기</a>
-</div>
-
+<div class="cta-bar"><a class="cta" data-dm target="_blank" rel="noopener" href="#">인스타 DM으로 예약하기<i>▶</i></a></div>
 <div class="toast" id="toast">복사됐어요</div>
 
 <script>
-  /* ✏️ 인스타그램 아이디 (@ 빼고 입력) — 이것만 바꾸면 모든 DM 버튼에 반영돼요 */
+  /* ✏️ 인스타그램 아이디 (@ 빼고) */
   const INSTAGRAM_ID = "dj_vert";
-
-  document.querySelectorAll("[data-dm]").forEach(a => {
-    a.href = "https://ig.me/m/" + INSTAGRAM_ID;
-  });
+  document.querySelectorAll("[data-dm]").forEach(a => { a.href = "https://ig.me/m/" + INSTAGRAM_ID; });
 
   const toast = document.getElementById("toast");
   document.querySelectorAll("[data-copy]").forEach(btn => {
     btn.addEventListener("click", async () => {
       const text = btn.getAttribute("data-copy");
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch (e) {
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) {
         const t = document.createElement("textarea");
         t.value = text; document.body.appendChild(t); t.select();
         try { document.execCommand("copy"); } catch (_) {}
