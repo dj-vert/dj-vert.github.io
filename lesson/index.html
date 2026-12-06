@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ✏️ 링크 공유 시 보이는 제목/설명 -->
+<title>DJ VERT · One Month DJ Course</title>
+<meta name="description" content="신도림역 도보 7분 개인 스튜디오. 지루한 기초 반복 없이, 한 달(4회) 만에 실제 믹싱 플레이 완성. 1:1 왕초보 DJ 레슨.">
+<meta property="og:title" content="DJ VERT · One Month DJ Course">
+<meta property="og:description" content="한 달(4회) 만에 실제 믹싱 플레이 완성! · 1:1 레슨 · 완전 초보 환영 · 4회 150,000원">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dj-vert.github.io/images/cover.jpg">
+<meta name="theme-color" content="#0d0718">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+<style>
+:root{
+  --bg:#0d0718;
+  --panel:rgba(255,255,255,.05);
+  --line:rgba(255,255,255,.1);
+  --text:#f6f1ff;
+  --muted:#a99cc4;
+  --p:#8b5cff;   /* 퍼플 */
+  --k:#ff3ea5;   /* 핑크 */
+  --c:#3ee0ff;   /* 시안 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{
+  font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:110px;word-break:keep-all;
+  background-image:radial-gradient(70% 35% at 0% 0%,rgba(255,62,165,.32),transparent),radial-gradient(60% 30% at 100% 45%,rgba(139,92,255,.22),transparent);
+}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ---------- 앨범 커버 ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:700}
+.cover-wrap{position:relative;margin-top:6px}
+.cover{position:relative;z-index:2;width:80%;aspect-ratio:1;border-radius:6px;overflow:hidden;
+  background:linear-gradient(135deg,#3a0f33,#120a24 55%,#2a1450);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,7,24,.88),transparent 60%)}
+.cover .ttl{position:absolute;left:18px;bottom:16px;right:18px}
+.cover .ttl b{display:block;font-size:46px;line-height:.9;font-weight:900;letter-spacing:-.04em;background:linear-gradient(90deg,#fff,var(--c) 45%,var(--p));-webkit-background-clip:text;color:transparent}
+.cover .ttl span{font-size:11px;letter-spacing:.24em;color:#d9ccf5;font-weight:700}
+.cover .badge{position:absolute;top:14px;right:14px;font-size:10px;font-weight:900;letter-spacing:.14em;border:1px solid rgba(255,255,255,.5);padding:4px 7px;border-radius:3px}
+.lp{position:absolute;z-index:1;top:5%;right:-14%;width:72%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,var(--c) 0 13%,#0d0718 13% 15%,transparent 15%),repeating-radial-gradient(circle,#1a1226 0 2px,#0f0a18 2px 4px);
+  box-shadow:0 0 50px rgba(62,224,255,.35);animation:spin 7s linear infinite}
+.lead{font-size:17px;font-weight:700;color:#f0e8ff;margin-top:30px}
+.lead em{font-style:normal;color:var(--c);font-weight:700}
+.lead-sub{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* 하이라이트 숫자 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:900;letter-spacing:-.03em;background:linear-gradient(90deg,var(--c),var(--k));-webkit-background-clip:text;color:transparent}
+.stat span{font-size:11px;color:var(--muted);font-weight:700}
+
+/* 플레이어 */
+.player-box{margin:22px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;overflow:hidden}
+.player{display:flex;align-items:center;gap:14px;padding:4px 4px 12px}
+.play{flex:none;width:48px;height:48px;border:none;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--k));display:flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 0 24px rgba(255,62,165,.45)}
+.play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.play.on::before,.play.on::after{content:"";width:4px;height:16px;background:#fff;border:none;margin:0;border-radius:1px}
+.np{flex:1;min-width:0}
+.np small{font-size:10px;letter-spacing:.2em;color:var(--c);font-weight:800}
+.np div{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .sub{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:3px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--k));transition:width .3s linear}
+.time{font-size:11px;color:var(--muted);align-self:flex-end;padding-bottom:2px}
+.player-box iframe{display:block;width:100%;height:240px;border:0;border-radius:12px;background:#160c28}
+.credit{display:flex;justify-content:space-between;gap:10px;padding:10px 4px 2px;font-size:11px;color:var(--muted)}
+.credit a:first-child{color:var(--k);font-weight:700}
+
+/* ---------- 섹션 공통 ---------- */
+section{padding:44px 0 8px}
+.side{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.side .s{font-size:11px;font-weight:900;letter-spacing:.2em;color:var(--bg);background:linear-gradient(90deg,var(--c),var(--p));padding:4px 8px;border-radius:3px}
+.side h2{font-size:22px;font-weight:800;letter-spacing:-.03em}
+
+/* 트랙리스트 */
+.tracks{list-style:none;counter-reset:t}
+.tracks li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.tracks li::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted)}
+.tracks b{font-size:16px;letter-spacing:-.01em}
+.tracks p{font-size:13px;color:var(--muted);margin-top:1px}
+.tracks .dur{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--c);letter-spacing:.06em}
+.tracks li.bonus::before{content:"★";color:var(--k)}
+.tracks li.bonus b{color:var(--k)}
+.tracks li.bonus .dur{color:var(--k)}
+.total{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:12px 0;letter-spacing:.1em}
+
+/* 혜택 카드 */
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.perk{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 14px}
+.perk .n{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--k);font-weight:700;letter-spacing:.12em}
+.perk b{display:block;font-size:15px;margin-top:6px;letter-spacing:-.02em}
+.perk p{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* 라이너 노트 */
+.liner{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px 18px}
+.liner .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.liner .row:last-child{border-bottom:none}
+.liner .row span{color:var(--muted);font-size:13px;flex:none}
+.liner .row b{text-align:right;font-weight:700}
+.liner .row b small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.price{margin-top:12px;border-radius:18px;padding:20px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,var(--p),var(--k));box-shadow:0 10px 40px rgba(255,62,165,.28)}
+.price .v{font-size:36px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.price .v small{font-size:16px}
+.price .k{font-size:12px;font-weight:700;opacity:.85;letter-spacing:.06em}
+.price .note{font-size:12px;font-weight:700;text-align:right;opacity:.92}
+.account{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.account small{display:block;font-size:12px;color:var(--muted)}
+.account b{font-family:ui-monospace,Menlo,monospace;font-size:15px}
+
+/* 원데이 클래스 연결 배너 */
+.cross{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid rgba(62,224,255,.35);border-radius:18px;padding:14px 18px;background:rgba(62,224,255,.06)}
+.cross small{display:block;font-size:11px;color:var(--c);letter-spacing:.14em;font-weight:800}
+.cross b{font-size:14px}
+.cross i{font-style:normal;color:var(--c);font-size:18px}
+
+/* 아티스트 */
+.artist{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}
+.avatar{aspect-ratio:1;border-radius:50%;padding:3px;background:conic-gradient(var(--p),var(--k),var(--c),var(--p))}
+.avatar div{width:100%;height:100%;border-radius:50%;background:#1a1030 center/cover no-repeat}
+.artist h3{font-size:24px;font-weight:900;letter-spacing:-.03em}
+.artist .g{font-size:11px;color:var(--c);letter-spacing:.1em;font-weight:700;line-height:1.5}
+.artist .since{display:inline-block;margin-top:4px;font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--k);border:1px solid rgba(255,62,165,.5);border-radius:3px;padding:2px 6px}
+.artist p{font-size:14px;color:#d5c9ee;margin-top:6px}
+.links{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+
+/* 갤러리 (가로 스와이프) */
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip .ph{flex:none;width:78%;aspect-ratio:4/5;scroll-snap-align:start;border-radius:14px;border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(135deg,rgba(139,92,255,.25),rgba(255,62,165,.12))}
+.strip .ph img{width:100%;height:100%;object-fit:cover}
+
+/* FAQ / 규정 */
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:16px 28px 16px 0;position:relative;font-weight:700;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:300;color:var(--k);transition:transform .2s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{color:#cfc4e6;font-size:14px;padding:0 0 18px}
+details p + p{margin-top:-10px}
+.fine{display:block;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--panel);font-size:12px;color:var(--muted)}
+
+.addr{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.addr b{font-size:16px}
+.addr p{font-size:13px;color:var(--muted);margin-top:4px}
+footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.2em}
+
+/* 하단 고정 예약 버튼 */
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.cta-row{display:flex;gap:8px;max-width:480px;margin:0 auto}
+.cta{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:999px;font-weight:900;font-size:15px;letter-spacing:-.01em}
+.cta svg{width:20px;height:20px;flex:none}
+.cta.ig{background:linear-gradient(90deg,var(--p),var(--k));box-shadow:0 8px 30px rgba(255,62,165,.4);color:#fff}
+.cta.kakao{background:#FEE500;color:#191600;box-shadow:0 8px 30px rgba(254,229,0,.18)}
+
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ============ 앨범 커버 ============ -->
+<header class="wrap">
+  <div class="top"><span>DJ VERT</span><span>VOL.02 · 2026</span></div>
+  <div class="cover-wrap">
+    <div class="lp" aria-hidden="true"></div>
+    <div class="cover">
+      <!-- ✏️ 대표 사진: 다른 사진 쓰려면 파일명만 바꾸기 -->
+      <img src="https://dj-vert.github.io/images/cover.jpg" alt="DJ VERT" onerror="this.remove()">
+      <div class="shade"></div>
+      <span class="badge">4 SESSIONS · 1 MONTH</span>
+      <div class="ttl"><span>DJ VERT PRESENTS</span><b>ONE<br>MONTH<br>COURSE</b></div>
+    </div>
+  </div>
+  <!-- ✏️ 메인 문구 -->
+  <p class="lead">지루한 기초 반복 없이, <em>한 달(4회) 만에 실제 믹싱 플레이 완성</em></p>
+  <p class="lead-sub">완전 초보도 OK. 내가 좋아하는 음악으로 시작해서, 실제 무대에서 플레이하는 데까지.</p>
+
+  <div class="stats">
+    <div class="stat"><b>4회</b><span>한 달 완성</span></div>
+    <div class="stat"><b>1:1</b><span>맞춤 레슨</span></div>
+    <div class="stat"><b>STAGE</b><span>파티 무대 데뷔</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 커리큘럼 (4회) ============
+       ✏️ 회차별 내용은 초안이에요. 실제 진행 순서에 맞게 수정하세요 -->
+  <section>
+    <div class="side"><span class="s">TRACKLIST</span><h2>4회 커리큘럼</h2></div>
+    <ol class="tracks">
+      <li><div><b>장비와 박자, 기초 다지기</b><p>장비 구성, 볼륨·EQ·필터, 박자 세는 법</p></div><span class="dur">WEEK 1</span></li>
+      <li><div><b>비트매칭 마스터</b><p>두 곡의 박자를 귀로 맞추는 비트매칭 · 큐 포인트</p></div><span class="dur">WEEK 2</span></li>
+      <li><div><b>트랜지션 &amp; 선곡</b><p>자연스럽게 곡 잇기 · 내 플레이리스트로 흐름 짜기</p></div><span class="dur">WEEK 3</span></li>
+      <li><div><b>나만의 믹스셋 완성</b><p>처음부터 끝까지 직접 플레이하는 실전 믹스</p></div><span class="dur">WEEK 4</span></li>
+      <li class="bonus"><div><b>BONUS TRACK · 무대 데뷔</b><p>DJ VERT가 기획하는 프라이빗 파티·라운지 무대에서 실제 플레이</p></div><span class="dur">LIVE</span></li>
+    </ol>
+    <div class="total"><span>EACH SESSION</span><span class="mono">60:00 (최대 90:00)</span></div>
+  </section>
+
+  <!-- ============ 수강 혜택 ============ -->
+  <section>
+    <div class="side"><span class="s">FEATURES</span><h2>이 레슨만의 혜택</h2></div>
+    <div class="perks">
+      <div class="perk"><span class="n">FT. 01</span><b>작업실 상시 개방</b><p>장비 없이 몸만 와서 마음껏 연습 (사전 예약)</p></div>
+      <div class="perk"><span class="n">FT. 02</span><b>1:1 맞춤 선곡</b><p>힙합·하우스·K-POP·EDM, 내 취향으로 커리큘럼 구성</p></div>
+      <div class="perk"><span class="n">FT. 03</span><b>실제 파티 무대</b><p>지인을 초대해 관객 앞에서 플레이하는 경험</p></div>
+      <div class="perk"><span class="n">FT. 04</span><b>장비 구매 도움</b><p>상태 좋은 중고 매물 (보통 40~60만 원 선) 연결</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 수강 안내 ============ -->
+  <section>
+    <div class="side"><span class="s">CLASS INFO</span><h2>수강 안내</h2></div>
+    <div class="liner">
+      <div class="row"><span>장비</span><b>Pioneer DJ XDJ-XZ</b></div>
+      <div class="row"><span>방식</span><b>1:1 레슨<small>랩탑 디제잉 위주</small></b></div>
+      <div class="row"><span>시간</span><b>회당 60분<small>진도에 따라 최대 90분 내외</small></b></div>
+      <div class="row"><span>일시</span><b>협의<small>요일·시간 고정 / 유동 모두 가능</small></b></div>
+      <div class="row"><span>준비물</span><b>노트북 권장<small>없으면 USB · 헤드폰은 작업실 것 사용 OK</small></b></div>
+      <div class="row"><span>유효기간</span><b>첫 레슨일로부터 3개월</b></div>
+    </div>
+    <!-- ✏️ 가격 -->
+    <div class="price">
+      <div><div class="k">PRICE · 총 4회</div><div class="v">150,000<small>원</small></div></div>
+      <div class="note">회당 37,500원<br>2인 동시 수강 할인 문의</div>
+    </div>
+    <!-- ✏️ 입금 계좌 -->
+    <div class="account">
+      <div><small>수강료 입금 · 카카오뱅크</small><b>3333-38-9603234</b></div>
+      <button class="chip" data-copy="카카오뱅크 3333389603234">복사</button>
+    </div>
+    <!-- 원데이 클래스로 연결 -->
+    <a class="cross" href="../1dayclass/">
+      <div><small>NOT SURE YET?</small><b>원데이 클래스로 먼저 맛보기</b></div><i>→</i>
+    </a>
+  </section>
+
+  <!-- ============ 강사 소개 ============ -->
+  <section>
+    <div class="side"><span class="s">INSTRUCTOR</span><h2>강사 소개</h2></div>
+    <div class="artist">
+      <div class="avatar"><div style="background-image:url(https://dj-vert.github.io/images/profile.jpg)"></div></div>
+      <div>
+        <div class="g">ALL KINDS — EDM · HIP-HOP · DISCO · HOUSE &amp; MORE</div>
+        <h3>DJ VERT</h3>
+        <div class="since">15 YEARS · SINCE 2011</div>
+        <p>2011년부터 15년간 행사, 클럽, 파티에서 활동해 온 모든 장르 플레이가 가능한 DJ Vert입니다.<br>신도림역 인근 개인 작업실에서 레슨 진행하고 있습니다.</p>
+      </div>
+    </div>
+    <div class="links">
+      <!-- ✏️ 프로필 페이지 만들면 href="#"를 프로필 주소로 바꾸기 -->
+      <a class="chip" href="#">Profile</a>
+      <a class="chip" href="https://instagram.com/dj_vert" target="_blank" rel="noopener">Instagram</a>
+      <a class="chip" href="https://soundcloud.com/djvertt" target="_blank" rel="noopener">SoundCloud</a>
+    </div>
+  </section>
+
+  <!-- ============ 믹스셋 플레이어 ============ -->
+  <div class="player-box">
+    <div class="player">
+      <button class="play" id="scPlay" aria-label="재생/일시정지"></button>
+      <div class="np">
+        <small id="scState">NOW PLAYING</small>
+        <div id="scTitle">UK Garage &amp; DnB Mix 2026</div>
+        <span class="sub">DJ VERT Live Set @ 5-3 Station Seoul</span>
+        <div class="bar"><i id="scBar"></i></div>
+      </div>
+      <span class="time mono" id="scTime">--:--</span>
+    </div>
+    <iframe id="scWidget" title="DJ VERT SoundCloud" scrolling="no" frameborder="no" allow="autoplay; encrypted-media"
+      src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2447202030&color=%23ff3ea5&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
+    <div class="credit">
+      <a href="https://soundcloud.com/5-3station/uk-garage-dnb-mix-2026-dj-vert" target="_blank" rel="noopener">SoundCloud에서 듣기 ↗</a>
+      <a href="https://soundcloud.com/5-3station" target="_blank" rel="noopener">5-3 Station, Seoul</a>
+    </div>
+  </div>
+
+  <!-- ============ 스튜디오 사진 ============ -->
+  <section>
+    <div class="side"><span class="s">STUDIO</span><h2>레슨 공간</h2></div>
+    <div class="strip">
+      <div class="ph"><img src="https://dj-vert.github.io/images/studio2.jpg" alt="DJ VERT 작업실 전경" loading="lazy"></div>
+      <div class="ph"><img src="https://dj-vert.github.io/images/studio1.jpg" alt="Pioneer DJ XDJ-XZ 장비" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section>
+    <div class="side"><span class="s">Q&amp;A</span><h2>자주 묻는 질문</h2></div>
+    <details><summary>레슨 요일과 시간은 어떻게 정하나요?</summary><p><b>1:1 조율로 진행됩니다.</b> 직장인이나 학생분들도 부담 없도록 평일 저녁, 주말 등 일정에 맞춰 유동적으로 정해요.</p></details>
+    <details><summary>장비는 꼭 사야 하나요?</summary><p><b>아니요, 사지 않으셔도 됩니다.</b> 작업실을 상시 개방해 드려서 몸만 오셔서 연습하시면 돼요.</p><p>구매를 원하시면 상태 좋은 매물(보통 40~60만 원 선)이 나올 때 미리 구비해 두는 편이니 편하게 말씀해 주세요.</p></details>
+    <details><summary>준비물은 뭐가 필요한가요?</summary><p><b>노트북(권장)</b> — 랩탑 디제잉 위주라 개인 노트북이 있으면 가장 좋아요. 없다면 USB만 챙겨 오셔도 됩니다.</p><p><b>헤드폰</b> — 처음엔 이어폰으로도 충분하고, 작업실 헤드폰도 쓸 수 있어요.</p></details>
+    <details><summary>음악을 전혀 모르는 완전 초보도 배울 수 있나요?</summary><p><b>아무것도 몰라도 가능합니다.</b> 악기·화성학 몰라도 괜찮아요. 숫자를 세고 박자를 맞추는 원리부터 눈높이에 맞춰 알려드려서, 누구나 한 달 안에 디제잉을 할 수 있어요.</p></details>
+    <details><summary>좋아하는 장르가 딱히 없는데 괜찮나요?</summary><p><b>전혀 상관없습니다.</b> 평소 듣는 플레이리스트나 선호 장르(힙합, 하우스, K-POP, EDM 등)에 맞춰 첫 선곡부터 믹싱까지 1:1 맞춤으로 구성해요.</p></details>
+    <details><summary>4회가 끝난 뒤에도 추가 수강·연습실 이용이 되나요?</summary><p><b>네, 가능합니다.</b> 이펙터 활용, 고급 믹싱 등 더 디테일한 테크닉을 원하시면 추가 수강할 수 있어요.</p></details>
+    <details><summary>친구나 지인과 함께 들을 수 있나요?</summary><p><b>네, 가능합니다.</b> 2인 동시 수강 시 수강료 할인 혜택이 있으니 별도로 문의해 주세요.</p></details>
+    <details><summary>파티 무대는 어떻게 참여하나요?</summary><p>기본 실력이 완성되면 <b>DJ VERT가 직접 기획·진행하는 프라이빗 파티나 라운지 무대</b>에서 플레이하게 됩니다. 지인을 초대해 실제 관객 앞에서 플레이하는 경험을 쌓을 수 있어요.</p></details>
+  </section>
+
+  <!-- ============ 레슨 규정 ============ -->
+  <section>
+    <div class="side"><span class="s">RULES</span><h2>레슨 규정</h2></div>
+    <details><summary>일정 변경 및 취소</summary><p>변경·취소는 <b>최소 24시간 전</b>까지 말씀해 주셔야 차감 없이 변경돼요. 당일 취소 및 무단 불참 시 1회 차감됩니다.</p></details>
+    <details><summary>수강권 유효기간</summary><p>첫 레슨일 기준 <b>3개월 이내</b>에 4회를 모두 소진해야 하며, 기간 만료 시 잔여 횟수는 자동 소멸됩니다.</p></details>
+    <details><summary>지각</summary><p>개인 사정으로 늦으실 경우, 다음 일정과 작업실 운영을 위해 <b>기존 종료 시간에 맞춰 마무리</b>됩니다.</p></details>
+    <details><summary>환불 규정</summary><p>입금 후 첫 레슨 시작 전에는 <b>100% 환불</b> 가능하며, 레슨 시작 이후에는 진행된 회차(1회당 정가 기준)와 위약금을 제외한 차액이 환불됩니다.
+      <span class="fine mono">환불액 = 150,000원 − (진행 회차 × 37,500원) − 위약금 15,000원(총 수강료의 10%)</span>
+      <span class="fine">※ 강사 사정으로 레슨 진행이 불가능할 경우, 잔여 회차는 위약금 없이 100% 환불해 드립니다.</span></p></details>
+    <details><summary>작업실 연습 이용</summary><p>상시 개방 연습실은 <b>사전 예약 후 방문</b>이 원칙이며, 다른 수강생의 레슨 시간은 피해서 조율해 드려요.</p></details>
+    <details><summary>장비 및 시설 관리</summary><p>고가 장비 보호를 위해 <b>장비 근처 음료·음식물 취식은 금지</b>됩니다. 부주의로 인한 파손 시 수리비가 청구될 수 있어요.</p></details>
+  </section>
+
+  <!-- ============ 오시는 길 ============ -->
+  <section>
+    <div class="side"><span class="s">VENUE</span><h2>오시는 길</h2></div>
+    <div class="addr">
+      <b>신도림역 도보 7분 · 개인 작업실</b>
+      <p>서울시 영등포구 도신로15다길 32, B01호</p>
+      <p>인근 공영주차 가능 (1시간 1,000원)</p>
+      <div class="links">
+        <a class="chip" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EB%8F%84%EC%8B%A0%EB%A1%9C15%EB%8B%A4%EA%B8%B8%2032">네이버 지도</a>
+        <a class="chip" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EB%8F%84%EC%8B%A0%EB%A1%9C15%EB%8B%A4%EA%B8%B8%2032">카카오맵</a>
+        <button class="chip" data-copy="서울시 영등포구 도신로15다길 32, B01호">주소 복사</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>℗ 2026 DJ VERT · ALL MIXES RESERVED</footer>
+
+<!-- ✏️ 하단 고정 버튼: 왼쪽 인스타 DM, 오른쪽 카카오톡 오픈채팅 -->
+<div class="cta-bar"><div class="cta-row">
+  <a class="cta ig" data-dm target="_blank" rel="noopener" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>인스타 DM
+  </a>
+  <a class="cta kakao" target="_blank" rel="noopener" href="https://open.kakao.com/o/sRbH8FYi">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오톡 문의
+  </a>
+</div></div>
+<div class="toast" id="toast">복사됐어요</div>
+
+<script>
+  /* ✏️ 인스타그램 아이디 (@ 빼고) */
+  const INSTAGRAM_ID = "dj_vert";
+  document.querySelectorAll("[data-dm]").forEach(a => { a.href = "https://ig.me/m/" + INSTAGRAM_ID; });
+
+  /* ---------- 사운드클라우드 플레이어 연동 ---------- */
+  (function(){
+    const iframe = document.getElementById("scWidget");
+    const btn = document.getElementById("scPlay");
+    const bar = document.getElementById("scBar");
+    const time = document.getElementById("scTime");
+    const state = document.getElementById("scState");
+    const fmt = ms => { const t = Math.floor(ms/1000); const h = Math.floor(t/3600), m = Math.floor(t%3600/60), sec = String(t%60).padStart(2,"0"); return h ? h+":"+String(m).padStart(2,"0")+":"+sec : m+":"+sec; };
+    const s = document.createElement("script");
+    s.src = "https://w.soundcloud.com/player/api.js";
+    s.onload = () => {
+      try {
+        const w = SC.Widget(iframe);
+        let dur = 0;
+        w.bind(SC.Widget.Events.READY, () => {
+          w.getDuration(d => { dur = d; time.textContent = fmt(d); });
+          btn.addEventListener("click", () => w.toggle());
+        });
+        w.bind(SC.Widget.Events.PLAY,  () => { btn.classList.add("on"); state.textContent = "NOW PLAYING"; });
+        w.bind(SC.Widget.Events.PAUSE, () => { btn.classList.remove("on"); state.textContent = "PAUSED"; });
+        w.bind(SC.Widget.Events.FINISH,() => { btn.classList.remove("on"); bar.style.width = "0"; });
+        w.bind(SC.Widget.Events.PLAY_PROGRESS, e => {
+          if (dur) bar.style.width = (e.currentPosition / dur * 100) + "%";
+          time.textContent = fmt(e.currentPosition);
+        });
+      } catch (e) {}
+    };
+    document.body.appendChild(s);
+  })();
+
+  const toast = document.getElementById("toast");
+  document.querySelectorAll("[data-copy]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const text = btn.getAttribute("data-copy");
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) {
+        const t = document.createElement("textarea");
+        t.value = text; document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        t.remove();
+      }
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1400);
+    });
+  });
+</script>
+</body>
+</html>
