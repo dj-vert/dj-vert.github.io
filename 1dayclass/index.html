@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .meta h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .meta p{font-size:13px;color:var(--muted)}
 .meta .yr{font-size:12px;color:var(--muted);text-align:right}
-.lead{font-size:17px;font-weight:700;color:#f0e8ff;margin-top:10px}
+.lead{font-size:17px;font-weight:700;color:#f0e8ff;margin-top:30px}
 .lead em{font-style:normal;color:var(--c);font-weight:700}
 .lead-sub{font-size:13px;color:var(--muted);margin-top:4px}
 
@@ -163,34 +163,10 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
       <div class="ttl"><span>DJ VERT PRESENTS</span><b>ONE<br>DAY<br>CLASS</b></div>
     </div>
   </div>
-  <div class="meta">
-    <div><h1>One Day DJ Class</h1><p>DJ VERT · 신도림 스튜디오</p></div>
-  </div>
   <!-- ✏️ 메인 문구 -->
   <p class="lead">내가 원하는 노래로 만드는 <em>나만의 첫 Mixset !</em></p>
   <p class="lead-sub">원하는 장르나 좋아하는 곡을 가져오세요, 직접 만든 Mixset 이 완성됩니다.</p>
 
-  <!-- ============ 믹스셋 플레이어 ============
-       ✏️ 다른 믹스로 바꾸려면: 사운드클라우드 '공유 → 퍼가기(Embed)' 코드에서
-          src="..." 안의 tracks 숫자(2447202030)만 아래 iframe에서 바꾸면 돼요 -->
-  <div class="player-box">
-    <div class="player">
-      <button class="play" id="scPlay" aria-label="재생/일시정지"></button>
-      <div class="np">
-        <small id="scState">NOW PLAYING</small>
-        <div id="scTitle">UK Garage &amp; DnB Mix 2026</div>
-        <span class="sub">DJ VERT Live Set @ 5-3 Station Seoul</span>
-        <div class="bar"><i id="scBar"></i></div>
-      </div>
-      <span class="time mono" id="scTime">--:--</span>
-    </div>
-    <iframe id="scWidget" title="DJ VERT SoundCloud" scrolling="no" frameborder="no" allow="autoplay; encrypted-media"
-      src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2447202030&color=%23ff3ea5&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
-    <div class="credit">
-      <a href="https://soundcloud.com/5-3station/uk-garage-dnb-mix-2026-dj-vert" target="_blank" rel="noopener">SoundCloud에서 듣기 ↗</a>
-      <a href="https://soundcloud.com/5-3station" target="_blank" rel="noopener">5-3 Station, Seoul</a>
-    </div>
-  </div>
 </header>
 
 <main class="wrap">
@@ -214,6 +190,28 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
       <!-- ✏️ 유튜브 등 생기면 추가 -->
     </div>
   </section>
+
+  <!-- ============ 믹스셋 플레이어 ============
+       ✏️ 다른 믹스로 바꾸려면: 사운드클라우드 '공유 → 퍼가기(Embed)' 코드에서
+          src="..." 안의 tracks 숫자(2447202030)만 아래 iframe에서 바꾸면 돼요 -->
+  <div class="player-box">
+    <div class="player">
+      <button class="play" id="scPlay" aria-label="재생/일시정지"></button>
+      <div class="np">
+        <small id="scState">NOW PLAYING</small>
+        <div id="scTitle">UK Garage &amp; DnB Mix 2026</div>
+        <span class="sub">DJ VERT Live Set @ 5-3 Station Seoul</span>
+        <div class="bar"><i id="scBar"></i></div>
+      </div>
+      <span class="time mono" id="scTime">--:--</span>
+    </div>
+    <iframe id="scWidget" title="DJ VERT SoundCloud" scrolling="no" frameborder="no" allow="autoplay; encrypted-media"
+      src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2447202030&color=%23ff3ea5&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
+    <div class="credit">
+      <a href="https://soundcloud.com/5-3station/uk-garage-dnb-mix-2026-dj-vert" target="_blank" rel="noopener">SoundCloud에서 듣기 ↗</a>
+      <a href="https://soundcloud.com/5-3station" target="_blank" rel="noopener">5-3 Station, Seoul</a>
+    </div>
+  </div>
 
   <!-- ============ 커리큘럼 (60분 진행) ============ -->
   <section>
