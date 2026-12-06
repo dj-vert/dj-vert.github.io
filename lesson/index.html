@@ -89,14 +89,32 @@ section{padding:44px 0 8px}
 
 /* 트랙리스트 */
 .tracks{list-style:none;counter-reset:t}
-.tracks li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
-.tracks li::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted)}
+.tracks>li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.tracks>li::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted)}
 .tracks b{font-size:16px;letter-spacing:-.01em}
 .tracks p{font-size:13px;color:var(--muted);margin-top:1px}
-.tracks .dur{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--c);letter-spacing:.06em}
-.tracks li.bonus::before{content:"★";color:var(--k)}
-.tracks li.bonus b{color:var(--k)}
-.tracks li.bonus .dur{color:var(--k)}
+.tracks .dur{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--c);letter-spacing:.06em;flex:none}
+.tracks>li.bonus::before{content:"★";color:var(--k)}
+.tracks>li.bonus b{color:var(--k)}
+.tracks>li.bonus .dur{color:var(--k)}
+.hint{font-size:12px;color:var(--muted);margin:-8px 0 6px}
+
+/* 주차별 상세 (펼치기) */
+.tracks>li.wk{grid-template-columns:34px 1fr}
+.tracks>li.wk details{border:none}
+.tracks>li.wk summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 28px 0 0;font-weight:inherit;font-size:inherit}
+.tracks>li.wk summary::after{top:-2px;transform:none;font-size:20px}
+.tracks>li.wk details[open] summary::after{transform:rotate(45deg)}
+.wk-body{margin-top:14px;display:grid;gap:8px}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.grp .tag{font-size:10px;font-weight:900;letter-spacing:.18em;color:var(--c)}
+.grp.tip .tag{color:#ffd23e}
+.grp.hw .tag{color:var(--k)}
+.grp ul{list-style:none;margin-top:6px}
+.grp li{position:relative;font-size:13px;color:#d5c9ee;padding:3px 0 3px 12px;line-height:1.5}
+.grp li::before{content:"";position:absolute;left:0;top:11px;width:4px;height:4px;border-radius:50%;background:var(--p)}
+.grp.hw li::before{background:var(--k)}
+.grp li small{display:block;font-size:12px;color:var(--muted)}
 .total{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:12px 0;letter-spacing:.1em}
 
 /* 혜택 카드 */
@@ -202,14 +220,79 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
 <main class="wrap">
 
   <!-- ============ 커리큘럼 (4회) ============
-       ✏️ 회차별 내용은 초안이에요. 실제 진행 순서에 맞게 수정하세요 -->
+       ✏️ 주차 추가/수정: <li class="wk"> ~ </li> 묶음 단위로 고치면 돼요 -->
   <section>
     <div class="side"><span class="s">TRACKLIST</span><h2>4회 커리큘럼</h2></div>
+    <p class="hint">각 주차를 누르면 상세 내용이 열려요</p>
     <ol class="tracks">
-      <li><div><b>장비와 박자, 기초 다지기</b><p>장비 구성, 볼륨·EQ·필터, 박자 세는 법</p></div><span class="dur">WEEK 1</span></li>
-      <li><div><b>비트매칭 마스터</b><p>두 곡의 박자를 귀로 맞추는 비트매칭 · 큐 포인트</p></div><span class="dur">WEEK 2</span></li>
-      <li><div><b>트랜지션 &amp; 선곡</b><p>자연스럽게 곡 잇기 · 내 플레이리스트로 흐름 짜기</p></div><span class="dur">WEEK 3</span></li>
-      <li><div><b>나만의 믹스셋 완성</b><p>처음부터 끝까지 직접 플레이하는 실전 믹스</p></div><span class="dur">WEEK 4</span></li>
+      <li class="wk"><details>
+        <summary><div><b>디제잉이란?</b><p>디제잉을 이해하고, 장비 조작에 익숙해지기</p></div><span class="dur">WEEK 1</span></summary>
+        <div class="wk-body">
+          <div class="grp"><span class="tag">THEORY</span><ul>
+            <li>디제잉이란?</li>
+            <li>CDJ · Controller(DDJ) · All-in-one(XDJ) 차이점</li>
+            <li>rekordbox와 Serato의 차이</li>
+            <li>Serato 인터페이스 이해 <small>폴더, Crate 관리</small></li>
+            <li>BPM과 비트매칭</li>
+          </ul></div>
+          <div class="grp"><span class="tag">PRACTICE</span><ul>
+            <li>버튼별 기능 익히기 <small>재생/정지, Cue, 템포 페이더, 마스터 템포, 볼륨 페이더, Gain·마스터 볼륨, 헤드폰 모니터</small></li>
+            <li>Hot Cue · FX · EQ 노브는 다음 주차에서 다뤄요</li>
+          </ul></div>
+          <div class="grp tip"><span class="tag">TIP</span><ul>
+            <li>디제잉용 음원 구하는 법</li>
+          </ul></div>
+          <div class="grp hw"><span class="tag">HOMEWORK</span><ul>
+            <li>BPM이 다른 곡 2~3개로 비트매칭 연습 + 녹음 <small>템포 페이더 사용 X · 장비가 없으면 연습실에서</small></li>
+            <li>좋아하는 장르 중심으로 10곡 이상 준비해 오기</li>
+          </ul></div>
+        </div>
+      </details></li>
+      <li class="wk"><details>
+        <summary><div><b>음악 구조와 믹싱</b><p>곡 구조를 이해하고 믹싱 포인트 잡기</p></div><span class="dur">WEEK 2</span></summary>
+        <div class="wk-body">
+          <div class="grp"><span class="tag">THEORY</span><ul>
+            <li>믹싱 기초 <small>BPM과 곡의 게인</small></li>
+            <li>4 / 8 / 16 마디</li>
+            <li>곡 구조 <small>Intro · Verse · Pre-Chorus · Chorus · Bridge · Outro</small></li>
+          </ul></div>
+          <div class="grp"><span class="tag">PRACTICE</span><ul>
+            <li>믹스 포인트 잡기 <small>Intro – Outro 믹싱</small></li>
+          </ul></div>
+          <div class="grp hw"><span class="tag">HOMEWORK</span><ul>
+            <li>5곡 이어 붙이기 <small>Intro – Outro 믹싱 · 크로스페이더 사용 X</small></li>
+            <li>5곡의 구성 분석해 오기</li>
+          </ul></div>
+        </div>
+      </details></li>
+      <li class="wk"><details>
+        <summary><div><b>EQing과 믹스셋</b><p>EQ로 자연스럽게 믹싱하고 믹스셋 구성하기</p></div><span class="dur">WEEK 3</span></summary>
+        <div class="wk-body">
+          <div class="grp"><span class="tag">THEORY</span><ul>
+            <li>EQ의 역할 <small>Low · Mid · High</small></li>
+            <li>Gain 조절법</li>
+            <li>숙제 피드백 &amp; 포인트 보충</li>
+            <li>믹스셋은 어떻게 짜야 할까?</li>
+          </ul></div>
+          <div class="grp"><span class="tag">PRACTICE</span><ul>
+            <li>2주차 숙제에 EQing 적용하기</li>
+          </ul></div>
+          <div class="grp hw"><span class="tag">HOMEWORK</span><ul>
+            <li>믹스셋 완성본 만들어 오기 <small>40분 기준</small></li>
+            <li>곡 리스트 + BPM 순서표 정리</li>
+          </ul></div>
+        </div>
+      </details></li>
+      <li class="wk"><details>
+        <summary><div><b>믹스셋 완성 &amp; 피드백</b><p>내 믹스셋을 듣고 다듬어 결과물 완성</p></div><span class="dur">WEEK 4</span></summary>
+        <div class="wk-body">
+          <div class="grp"><span class="tag">SESSION</span><ul>
+            <li>믹스셋 감상 및 피드백</li>
+            <li>볼륨 · EQing · 흐름 점검</li>
+            <li>최종 결과물 완성</li>
+          </ul></div>
+        </div>
+      </details></li>
       <li class="bonus"><div><b>BONUS TRACK · 무대 데뷔</b><p>DJ VERT가 기획하는 프라이빗 파티·라운지 무대에서 실제 플레이</p></div><span class="dur">LIVE</span></li>
     </ol>
     <div class="total"><span>EACH SESSION</span><span class="mono">60:00 (최대 90:00)</span></div>
