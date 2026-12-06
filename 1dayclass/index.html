@@ -127,6 +127,8 @@ section{padding:44px 0 8px}
 .strip .ph{flex:none;width:78%;aspect-ratio:4/5;scroll-snap-align:start;border-radius:14px;border:1px solid var(--line);overflow:hidden;
   background:linear-gradient(135deg,rgba(139,92,255,.25),rgba(255,62,165,.12));display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.24em;color:#8e7bb3;font-weight:900}
 .strip .ph img{width:100%;height:100%;object-fit:cover}
+/* PC(마우스): 가로 스크롤 대신 2열로 나란히 */
+@media (hover:hover) and (pointer:fine){.strip{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:0;padding:0}.strip .ph{width:auto}}
 
 /* FAQ */
 details{border-bottom:1px solid var(--line)}
@@ -191,8 +193,8 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
       </div>
     </div>
     <div class="links">
-      <!-- 프로필 페이지 연결 -->
-      <a class="chip" href="../profile/" id="profileLink">Profile</a>
+      <!-- ✏️ 프로필 페이지 만들면 href="#"를 프로필 주소로 바꾸기 -->
+      <a class="chip" href="#" id="profileLink">Profile</a>
       <a class="chip" href="https://instagram.com/dj_vert" target="_blank" rel="noopener">Instagram</a>
       <a class="chip" href="https://soundcloud.com/djvertt" target="_blank" rel="noopener">SoundCloud</a>
       <!-- ✏️ 유튜브 등 생기면 추가 -->
