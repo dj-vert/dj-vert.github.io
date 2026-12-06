@@ -124,7 +124,7 @@ section{padding:44px 0 8px}
 /* 갤러리 (가로 스와이프) */
 .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
-.strip .ph{flex:none;width:72%;aspect-ratio:4/5;scroll-snap-align:start;border-radius:14px;border:1px solid var(--line);overflow:hidden;
+.strip .ph{flex:none;width:78%;aspect-ratio:4/5;scroll-snap-align:start;border-radius:14px;border:1px solid var(--line);overflow:hidden;
   background:linear-gradient(135deg,rgba(139,92,255,.25),rgba(255,62,165,.12));display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.24em;color:#8e7bb3;font-weight:900}
 .strip .ph img{width:100%;height:100%;object-fit:cover}
 
@@ -258,9 +258,10 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
   <!-- ============ 스튜디오 사진 ============ -->
   <section>
     <div class="side"><span class="s">STUDIO</span><h2>레슨 공간</h2></div>
-    <!-- ✏️ 사진: PHOTO 글자 대신 <img src="../images/파일명.jpg" alt=""> 넣기 -->
+    <!-- ✏️ 사진 추가: <div class="ph"><img ...></div> 한 줄 복사 후 파일명만 바꾸기 -->
     <div class="strip">
-      <div class="ph">PHOTO 01</div><div class="ph">PHOTO 02</div><div class="ph">PHOTO 03</div>
+      <div class="ph"><img src="../images/studio2.jpg" alt="DJ VERT 작업실 전경" loading="lazy"></div>
+      <div class="ph"><img src="../images/studio1.jpg" alt="Pioneer DJ XDJ-XZ 장비" loading="lazy"></div>
     </div>
   </section>
 
