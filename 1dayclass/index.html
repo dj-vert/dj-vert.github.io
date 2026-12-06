@@ -61,14 +61,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lead em{font-style:normal;color:var(--c);font-weight:700}
 
 /* 플레이어 */
-.player{margin:22px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px}
-.play{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--k));display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(255,62,165,.45)}
-.play::after{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.player-box{margin:22px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;overflow:hidden}
+.player{display:flex;align-items:center;gap:14px;padding:4px 4px 12px}
+.play{flex:none;width:48px;height:48px;border:none;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--k));display:flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 0 24px rgba(255,62,165,.45)}
+.play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.play.on::before,.play.on::after{content:"";width:4px;height:16px;background:#fff;border:none;margin:0;border-radius:1px}
 .np{flex:1;min-width:0}
 .np small{font-size:10px;letter-spacing:.2em;color:var(--c);font-weight:800}
-.np div{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np div{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .sub{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{height:3px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
-.bar i{display:block;height:100%;width:38%;background:linear-gradient(90deg,var(--c),var(--k))}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--k));transition:width .3s linear}
+.time{font-size:11px;color:var(--muted);align-self:flex-end;padding-bottom:2px}
+.player-box iframe{display:block;width:100%;height:240px;border:0;border-radius:12px;background:#160c28}
+.credit{display:flex;justify-content:space-between;gap:10px;padding:10px 4px 2px;font-size:11px;color:var(--muted)}
+.credit a:first-child{color:var(--k);font-weight:700}
 
 /* ---------- 섹션 공통 ---------- */
 section{padding:44px 0 8px}
@@ -162,15 +169,27 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
   <!-- ✏️ 메인 문구 -->
   <p class="lead">단 <em>1시간</em> 만에 나만의 미니 믹스셋 완성!</p>
 
-  <!-- ✏️ 믹스셋 링크: href에 사운드클라우드/유튜브 주소를 넣으면 돼요 -->
-  <a class="player" href="https://soundcloud.com/5-3station/uk-garage-dnb-mix-2026-dj-vert" target="_blank" rel="noopener">
-    <div class="play"></div>
-    <div class="np">
-      <small>NOW PLAYING</small>
-      <div>DJ VERT — UK Garage &amp; DnB Mix 2026</div>
-      <div class="bar"><i></i></div>
+  <!-- ============ 믹스셋 플레이어 ============
+       ✏️ 다른 믹스로 바꾸려면: 사운드클라우드 '공유 → 퍼가기(Embed)' 코드에서
+          src="..." 안의 tracks 숫자(2447202030)만 아래 iframe에서 바꾸면 돼요 -->
+  <div class="player-box">
+    <div class="player">
+      <button class="play" id="scPlay" aria-label="재생/일시정지"></button>
+      <div class="np">
+        <small id="scState">NOW PLAYING</small>
+        <div id="scTitle">UK Garage &amp; DnB Mix 2026</div>
+        <span class="sub">DJ VERT Live Set @ 5-3 Station Seoul</span>
+        <div class="bar"><i id="scBar"></i></div>
+      </div>
+      <span class="time mono" id="scTime">--:--</span>
     </div>
-  </a>
+    <iframe id="scWidget" title="DJ VERT SoundCloud" scrolling="no" frameborder="no" allow="autoplay; encrypted-media"
+      src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2447202030&color=%23ff3ea5&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
+    <div class="credit">
+      <a href="https://soundcloud.com/5-3station/uk-garage-dnb-mix-2026-dj-vert" target="_blank" rel="noopener">SoundCloud에서 듣기 ↗</a>
+      <a href="https://soundcloud.com/5-3station" target="_blank" rel="noopener">5-3 Station, Seoul</a>
+    </div>
+  </div>
 </header>
 
 <main class="wrap">
@@ -274,6 +293,36 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
   /* ✏️ 인스타그램 아이디 (@ 빼고) */
   const INSTAGRAM_ID = "dj_vert";
   document.querySelectorAll("[data-dm]").forEach(a => { a.href = "https://ig.me/m/" + INSTAGRAM_ID; });
+
+  /* ---------- 사운드클라우드 플레이어 연동 ---------- */
+  (function(){
+    const iframe = document.getElementById("scWidget");
+    const btn = document.getElementById("scPlay");
+    const bar = document.getElementById("scBar");
+    const time = document.getElementById("scTime");
+    const state = document.getElementById("scState");
+    const fmt = ms => { const t = Math.floor(ms/1000); const h = Math.floor(t/3600), m = Math.floor(t%3600/60), sec = String(t%60).padStart(2,"0"); return h ? h+":"+String(m).padStart(2,"0")+":"+sec : m+":"+sec; };
+    const s = document.createElement("script");
+    s.src = "https://w.soundcloud.com/player/api.js";
+    s.onload = () => {
+      try {
+        const w = SC.Widget(iframe);
+        let dur = 0;
+        w.bind(SC.Widget.Events.READY, () => {
+          w.getDuration(d => { dur = d; time.textContent = fmt(d); });
+          btn.addEventListener("click", () => w.toggle());
+        });
+        w.bind(SC.Widget.Events.PLAY,  () => { btn.classList.add("on"); state.textContent = "NOW PLAYING"; });
+        w.bind(SC.Widget.Events.PAUSE, () => { btn.classList.remove("on"); state.textContent = "PAUSED"; });
+        w.bind(SC.Widget.Events.FINISH,() => { btn.classList.remove("on"); bar.style.width = "0"; });
+        w.bind(SC.Widget.Events.PLAY_PROGRESS, e => {
+          if (dur) bar.style.width = (e.currentPosition / dur * 100) + "%";
+          time.textContent = fmt(e.currentPosition);
+        });
+      } catch (e) {}
+    };
+    document.body.appendChild(s);
+  })();
 
   const toast = document.getElementById("toast");
   document.querySelectorAll("[data-copy]").forEach(btn => {
