@@ -155,6 +155,35 @@ details .plist{margin:0 0 10px}
 .cross b{font-size:15px}
 .cross i{font-style:normal;color:var(--c);font-size:18px}
 
+/* 현장 사진 갤러리 */
+.ftabs{display:flex;gap:6px;margin-bottom:12px}
+.ftabs button{font-size:11px;font-weight:800;letter-spacing:.14em;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted)}
+.ftabs button.on{background:linear-gradient(90deg,var(--p),var(--k));border-color:transparent;color:#fff}
+.gallery{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:8px}
+.gph{position:relative;margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line);cursor:pointer;
+  background:radial-gradient(80% 60% at 20% 10%,rgba(139,92,255,.35),transparent),radial-gradient(70% 60% at 90% 100%,rgba(255,62,165,.25),transparent),#140b24}
+.gph.wide{grid-column:span 2;aspect-ratio:16/10}
+.gph.hide{display:none}
+.gph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gph:hover img{transform:scale(1.04)}
+.gph .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(to top,rgba(13,7,24,.92),transparent)}
+.gph .cap small{display:block;font-size:9px;font-weight:900;letter-spacing:.18em;color:var(--c)}
+.gph.party .cap small{color:var(--k)}
+.gph .cap b{display:block;font-size:13px;line-height:1.3;margin-top:2px}
+.gph.wide .cap b{font-size:16px}
+.gph .cap span{display:block;font-size:11px;color:var(--muted)}
+.gph.empty{cursor:default}
+.gph.empty::before{content:"";position:absolute;top:36%;left:50%;width:54px;height:54px;transform:translate(-50%,-50%);border-radius:50%;opacity:.75;
+  background:radial-gradient(circle,var(--k) 0 14%,#0d0718 14% 18%,transparent 18%),repeating-radial-gradient(circle,rgba(255,255,255,.16) 0 1px,transparent 1px 4px);
+  box-shadow:0 0 24px rgba(255,62,165,.25);animation:spin 8s linear infinite}
+.gph.empty::after{content:"PHOTO SOON";position:absolute;top:calc(36% + 38px);left:0;right:0;text-align:center;font-size:9px;letter-spacing:.26em;color:#8e7bb3;font-weight:900}
+.lb{position:fixed;inset:0;z-index:30;background:rgba(8,4,16,.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:78vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb p{margin-top:14px;font-size:13px;color:#d5c9ee;text-align:center}
+.lb p small{display:block;font-size:10px;letter-spacing:.18em;color:var(--k);font-weight:900}
+.lb button{position:absolute;top:12px;right:14px;width:44px;height:44px;font-size:30px;line-height:1;background:none;border:none;color:#fff}
+
 footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.2em}
 
 /* 하단 고정 버튼 */
@@ -232,6 +261,16 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
     </div>
   </div>
 
+  <!-- ============ 현장 사진 ============
+       ✏️ 사진은 아래 스크립트의 GALLERY 목록에서 관리해요 -->
+  <section>
+    <div class="side"><span class="s">PHOTOS</span><h2>현장 사진</h2></div>
+    <div class="ftabs" id="gTabs">
+      <button class="on" data-f="ALL">ALL</button><button data-f="PARTY">PARTY</button><button data-f="EVENT">EVENT</button>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
   <!-- ============ 근무 경력 ============ -->
   <section>
     <div class="side"><span class="s">SIDE A</span><h2>근무 경력</h2><span class="cnt" id="cRes"></span></div>
@@ -272,13 +311,43 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
   </a>
 </div></div>
 
+<!-- 사진 크게 보기 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button aria-label="닫기">×</button><img alt=""><p></p></div>
+
 <script>
   /* ✏️ 인스타그램 아이디 (@ 빼고) */
   const INSTAGRAM_ID = "dj_vert";
 
   /* =====================================================
-     ✏️ 이력 데이터 — 여기만 고치면 페이지에 자동 반영돼요
+     ✏️ 구글 시트 연동
+     시트 주소 docs.google.com/spreadsheets/d/【이 부분】/edit 의 【】 값을 넣으면
+     '경력 · 행사 · 파티' 탭 내용으로 페이지가 자동으로 채워져요.
+     (시트 공유: 링크가 있는 모든 사용자 → 뷰어)
+     비워 두거나 시트를 못 읽으면 아래 기본 데이터를 보여줘요.
      ===================================================== */
+  const SHEET_ID = "";
+
+  /* 파티 '묶음' 중 맨 위에 크게 보여줄 시리즈와 한 줄 소개 */
+  const FEATURED = { "UNI:Vert": "DJ VERT 수강생들과 함께 만드는 파티 시리즈" };
+
+  /* =====================================================
+     기본 데이터 (시트 연동 전/실패 시 사용)
+     ===================================================== */
+
+  /* ✏️ 현장 사진
+     1) 사진을 images/gallery 폴더에 올리고  2) file 에 파일명 입력 (예: "party01.jpg")
+     file 이 비어 있으면 'PHOTO SOON' 자리로 보여요.
+     type: "PARTY" 또는 "EVENT" / wide: true 면 가로로 크게 / 순서 = 화면 순서 */
+  const GALLERY = [
+    { file: "", type: "PARTY", title: "UNI:Vert 2기 발표회",        place: "Club Freebird",     date: "2026.07", wide: true },
+    { file: "", type: "EVENT", title: "KOREA 50K 트레일러닝",        place: "춘천",               date: "2026.06" },
+    { file: "", type: "PARTY", title: "UNI:Vert X 감각의제국",       place: "감각의제국",          date: "" },
+    { file: "", type: "EVENT", title: "의자레이스 (시디즈 x 클투)",    place: "",                   date: "2026.07" },
+    { file: "", type: "PARTY", title: "BAMBAM Resident",            place: "BAMBAM",            date: "2016 – 2018" },
+    { file: "", type: "EVENT", title: "경기대 대동제 메인스테이지",     place: "경기대학교",          date: "2019.09", wide: true },
+    { file: "", type: "PARTY", title: "UNI:Vert 1기 발표회",        place: "HANGAROUND Lounge", date: "2025.07" },
+    { file: "", type: "EVENT", title: "원주 치악산 트레일러닝",        place: "원주",               date: "2025.09" },
+  ];
 
   /* 근무 경력: [기간, 근무지, 유형, 역할] — 최신순 */
   const RESIDENCY = [
@@ -352,36 +421,118 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
   ];
 
   /* ===================== 아래는 수정할 필요 없어요 ===================== */
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const roleTag = r => `<span class="${r === "Main DJ" ? "main" : r === "기획" ? "plan" : "res"}">${esc(r)}</span>`;
 
   document.querySelectorAll("[data-dm]").forEach(a => { a.href = "https://ig.me/m/" + INSTAGRAM_ID; });
 
-  // 근무 경력
-  document.getElementById("residency").innerHTML = RESIDENCY.map(([y, n, t, r]) =>
-    `<li><span class="yr">${esc(y)}</span><b>${esc(n)}</b><div class="tg"><span>${esc(t)}</span>${roleTag(r)}</div></li>`).join("");
-  document.getElementById("cRes").textContent = RESIDENCY.length + " VENUES";
+  function render(RES, EVS, PARTY) {
+    // 근무 경력
+    document.getElementById("residency").innerHTML = RES.map(([y, n, t, r]) =>
+      `<li><span class="yr">${esc(y)}</span><b>${esc(n)}</b><div class="tg">${t ? `<span>${esc(t)}</span>` : ""}${r ? roleTag(r) : ""}</div></li>`).join("");
+    document.getElementById("cRes").textContent = RES.length + " VENUES";
 
-  // 행사 이력
-  const evList = document.getElementById("events");
-  evList.innerHTML = EVENTS.map(([d, ko, en], i) =>
-    `<li${i >= EVENTS_SHOW ? ' class="hide"' : ""}><div><b>${esc(ko)}</b><p>${esc(en)}</p></div><span class="dur">${esc(d)}</span></li>`).join("");
-  const more = document.getElementById("evMore");
-  if (EVENTS.length <= EVENTS_SHOW) more.remove();
-  else more.addEventListener("click", () => { evList.querySelectorAll(".hide").forEach(li => li.classList.remove("hide")); more.remove(); });
-  document.getElementById("cEv").textContent = EVENTS.length + " EVENTS";
-  document.getElementById("nEvents").textContent = EVENTS.length;
+    // 행사 이력
+    const evList = document.getElementById("events");
+    evList.innerHTML = EVS.map(([d, ko, en], i) =>
+      `<li${i >= EVENTS_SHOW ? ' class="hide"' : ""}><div><b>${esc(ko)}</b>${en ? `<p>${esc(en)}</p>` : ""}</div><span class="dur">${esc(d)}</span></li>`).join("");
+    const more = document.getElementById("evMore");
+    more.style.display = EVS.length > EVENTS_SHOW ? "" : "none";
+    more.onclick = () => { evList.querySelectorAll(".hide").forEach(li => li.classList.remove("hide")); more.style.display = "none"; };
+    document.getElementById("cEv").textContent = EVS.length + " EVENTS";
+    document.getElementById("nEvents").textContent = EVS.length;
 
-  // 파티 이력
-  const pItem = ([d, n, v]) => `<li><div><b>${esc(n)}</b>${v ? `<small>${esc(v)}</small>` : ""}</div><span class="d">${esc(d)}</span></li>`;
-  const feat = PARTIES.filter(g => g.featured), rest = PARTIES.filter(g => !g.featured);
-  document.getElementById("parties").innerHTML =
-    feat.map(g => `<div class="feat"><div class="hd"><small>PARTY SERIES · ${esc(g.period)}</small><b>${esc(g.name)}</b>${g.desc ? `<p>${esc(g.desc)}</p>` : ""}<div class="tg" style="margin-top:6px">${g.roles.map(roleTag).join("")}</div></div><ul class="plist">${g.items.map(pItem).join("")}</ul></div>`).join("") +
-    `<div class="groups">` + rest.map(g =>
-      `<details><summary><div class="gt"><b>${esc(g.name)}</b><i>${esc(g.period)} · ${g.items.length}</i></div><div class="tg">${g.roles.map(roleTag).join("")}</div></summary><ul class="plist">${g.items.map(pItem).join("")}</ul></details>`).join("") + `</div>`;
-  const nP = PARTIES.reduce((s, g) => s + g.items.length, 0);
-  document.getElementById("cPa").textContent = nP + " PARTIES";
-  document.getElementById("nParties").textContent = nP;
+    // 파티 이력
+    const pItem = ([d, n, v]) => `<li><div><b>${esc(n)}</b>${v ? `<small>${esc(v)}</small>` : ""}</div><span class="d">${esc(d)}</span></li>`;
+    const feat = PARTY.filter(g => g.featured), rest = PARTY.filter(g => !g.featured);
+    document.getElementById("parties").innerHTML =
+      feat.map(g => `<div class="feat"><div class="hd"><small>PARTY SERIES${g.period ? " · " + esc(g.period) : ""}</small><b>${esc(g.name)}</b>${g.desc ? `<p>${esc(g.desc)}</p>` : ""}<div class="tg" style="margin-top:6px">${g.roles.map(roleTag).join("")}</div></div><ul class="plist">${g.items.map(pItem).join("")}</ul></div>`).join("") +
+      `<div class="groups">` + rest.map(g =>
+        `<details><summary><div class="gt"><b>${esc(g.name)}</b><i>${g.period ? esc(g.period) + " · " : ""}${g.items.length}</i></div><div class="tg">${g.roles.map(roleTag).join("")}</div></summary><ul class="plist">${g.items.map(pItem).join("")}</ul></details>`).join("") + `</div>`;
+    const nP = PARTY.reduce((s, g) => s + g.items.length, 0);
+    document.getElementById("cPa").textContent = nP + " PARTIES";
+    document.getElementById("nParties").textContent = nP;
+  }
+
+  /* ---------- 현장 사진 갤러리 ---------- */
+  (function(){
+    const gal = document.getElementById("gallery");
+    gal.innerHTML = GALLERY.map((g, i) => {
+      const t = (g.type || "PARTY").toUpperCase();
+      return `<figure class="gph ${t.toLowerCase()}${g.wide ? " wide" : ""}${g.file ? "" : " empty"}" data-type="${esc(t)}" data-i="${i}">` +
+        (g.file ? `<img src="../images/gallery/${encodeURI(g.file)}" alt="${esc(g.title)}" loading="lazy" onerror="this.parentNode.classList.add('empty');this.remove()">` : "") +
+        `<figcaption class="cap"><small>${esc(t)}${g.date ? " · " + esc(g.date) : ""}</small><b>${esc(g.title)}</b>${g.place ? `<span>${esc(g.place)}</span>` : ""}</figcaption></figure>`;
+    }).join("");
+    const tabs = document.querySelectorAll("#gTabs button");
+    tabs.forEach(b => b.addEventListener("click", () => {
+      tabs.forEach(x => x.classList.toggle("on", x === b));
+      gal.querySelectorAll(".gph").forEach(f => f.classList.toggle("hide", b.dataset.f !== "ALL" && f.dataset.type !== b.dataset.f));
+    }));
+    const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector("p");
+    gal.addEventListener("click", e => {
+      const f = e.target.closest(".gph"); const img = f && f.querySelector("img");
+      if (!img) return;
+      const g = GALLERY[f.dataset.i];
+      lbImg.src = img.src; lbImg.alt = g.title;
+      lbCap.innerHTML = `<small>${esc(f.dataset.type)}${g.date ? " · " + esc(g.date) : ""}</small>${esc(g.title)}${g.place ? " · " + esc(g.place) : ""}`;
+      lb.classList.add("on");
+    });
+    lb.addEventListener("click", e => { if (e.target !== lbImg) lb.classList.remove("on"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+  })();
+
+  /* ---------- 구글 시트 불러오기 ---------- */
+  function parseCSV(t) {
+    const rows = []; let row = [], f = "", q = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+      else if (c !== "\r") f += c;
+    }
+    if (f !== "" || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  async function readTab(name) {
+    const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 6000);
+    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}`;
+    const res = await fetch(url, { signal: ctrl.signal }); clearTimeout(timer);
+    if (!res.ok) throw new Error(name + " 탭을 읽지 못했어요");
+    const [head = [], ...rows] = parseCSV(await res.text());
+    const keys = head.map(k => k.trim());
+    return { keys, rows: rows.map(r => Object.fromEntries(keys.map((k, i) => [k, (r[i] || "").trim()]))) };
+  }
+  async function fromSheet() {
+    const [r, e, p] = await Promise.all(["경력", "행사", "파티"].map(readTab));
+    [[r, "근무지"], [e, "행사명"], [p, "파티명"]].forEach(([t, k]) => { if (!t.keys.includes(k)) throw new Error("'" + k + "' 열이 없어요"); });
+    const RES = r.rows.filter(x => x["근무지"]).map(x => [x["기간"], x["근무지"], x["유형"], x["역할"]]);
+    const EVS = e.rows.filter(x => x["행사명"]).map(x => [x["날짜"], x["행사명"], x["영문명"]]);
+    const groups = [], by = {};
+    p.rows.filter(x => x["파티명"]).forEach(x => {
+      const name = x["묶음"] || "ETC";
+      if (!by[name]) { by[name] = { name, featured: name in FEATURED, desc: FEATURED[name] || "", roles: [], items: [] }; groups.push(by[name]); }
+      (x["역할"] || "").split(",").map(s => s.trim()).filter(Boolean).forEach(rl => { if (!by[name].roles.includes(rl)) by[name].roles.push(rl); });
+      by[name].items.push([x["날짜"], x["파티명"], x["장소"]]);
+    });
+    groups.forEach(g => {
+      const ys = g.items.map(i => parseInt(i[0], 10)).filter(n => n > 1990);
+      const a = Math.min(...ys), b = Math.max(...ys);
+      g.period = ys.length ? (a === b ? String(a) : a + " – " + b) : "";
+    });
+    if (!RES.length && !EVS.length && !groups.length) throw new Error("시트가 비어 있어요");
+    return [RES, EVS, groups];
+  }
+
+  (async () => {
+    let data = [RESIDENCY, EVENTS, PARTIES];
+    if (SHEET_ID) {
+      try { data = await fromSheet(); }
+      catch (err) { console.warn("구글 시트를 불러오지 못해 기본 데이터를 보여줘요:", err); }
+    }
+    render(...data);
+  })();
 
   /* ---------- 사운드클라우드 플레이어 연동 ---------- */
   (function(){
