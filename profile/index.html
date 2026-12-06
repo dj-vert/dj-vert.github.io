@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ✏️ 링크 공유 시 보이는 제목/설명 -->
+<title>DJ VERT · Artist Profile</title>
+<meta name="description" content="DJ VERT(강현구) — 2011년부터 15년, 클럽·행사·파티 전문 올장르(Open Format) DJ. 경력, 행사 이력, 파티 이력.">
+<meta property="og:title" content="DJ VERT · Artist Profile">
+<meta property="og:description" content="Open Format DJ · 15 Years Since 2011 · EDM, K-Pop, Hip-hop, Nu-Disco">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dj-vert.github.io/images/cover.jpg">
+<meta name="theme-color" content="#0d0718">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+<style>
+:root{
+  --bg:#0d0718;
+  --panel:rgba(255,255,255,.05);
+  --line:rgba(255,255,255,.1);
+  --text:#f6f1ff;
+  --muted:#a99cc4;
+  --p:#8b5cff;   /* 퍼플 */
+  --k:#ff3ea5;   /* 핑크 */
+  --c:#3ee0ff;   /* 시안 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{
+  font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:110px;word-break:keep-all;
+  background-image:radial-gradient(70% 35% at 100% 0%,rgba(139,92,255,.32),transparent),radial-gradient(60% 30% at 0% 40%,rgba(255,62,165,.2),transparent);
+}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ---------- 앨범 커버 ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:700}
+.cover-wrap{position:relative;margin-top:6px}
+.cover{position:relative;z-index:2;width:80%;aspect-ratio:1;border-radius:6px;overflow:hidden;
+  background:linear-gradient(135deg,#2a1450,#120a24 55%,#3a0f33);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,7,24,.9),transparent 60%)}
+.cover .ttl{position:absolute;left:18px;bottom:16px;right:18px}
+.cover .ttl b{display:block;font-size:58px;line-height:.88;font-weight:900;letter-spacing:-.04em;background:linear-gradient(90deg,#fff,var(--k) 50%,var(--p));-webkit-background-clip:text;color:transparent}
+.cover .ttl span{font-size:11px;letter-spacing:.24em;color:#d9ccf5;font-weight:700}
+.cover .badge{position:absolute;top:14px;right:14px;font-size:10px;font-weight:900;letter-spacing:.14em;border:1px solid rgba(255,255,255,.5);padding:4px 7px;border-radius:3px}
+.lp{position:absolute;z-index:1;top:5%;right:-14%;width:72%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,var(--k) 0 13%,#0d0718 13% 15%,transparent 15%),repeating-radial-gradient(circle,#1a1226 0 2px,#0f0a18 2px 4px);
+  box-shadow:0 0 50px rgba(255,62,165,.35);animation:spin 7s linear infinite}
+
+/* 아티스트 헤더 */
+.artist{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;margin-top:30px}
+.avatar{aspect-ratio:1;border-radius:50%;padding:3px;background:conic-gradient(var(--p),var(--k),var(--c),var(--p))}
+.avatar div{width:100%;height:100%;border-radius:50%;background:#1a1030 center/cover no-repeat}
+.artist h1{font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.artist h1 small{font-size:15px;font-weight:600;color:var(--muted);margin-left:4px}
+.artist .role{font-size:12px;color:var(--c);letter-spacing:.12em;font-weight:800}
+.artist .since{display:inline-block;margin-top:6px;font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--k);border:1px solid rgba(255,62,165,.5);border-radius:3px;padding:2px 6px}
+.bio{font-size:15px;color:#e4dbf7;margin-top:18px}
+.bio em{font-style:normal;color:var(--c);font-weight:700}
+.genres{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.genres span{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(139,92,255,.16);border:1px solid rgba(139,92,255,.4);color:#dccfff}
+.meta{margin-top:16px;font-size:13px;color:var(--muted);display:grid;gap:2px}
+.meta a{color:#e4dbf7}
+
+/* 하이라이트 숫자 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em;background:linear-gradient(90deg,var(--c),var(--k));-webkit-background-clip:text;color:transparent}
+.stat span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.08em}
+
+.links{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+
+/* 플레이어 */
+.player-box{margin:26px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;overflow:hidden}
+.player{display:flex;align-items:center;gap:14px;padding:4px 4px 12px}
+.play{flex:none;width:48px;height:48px;border:none;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--k));display:flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 0 24px rgba(255,62,165,.45)}
+.play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.play.on::before,.play.on::after{content:"";width:4px;height:16px;background:#fff;border:none;margin:0;border-radius:1px}
+.np{flex:1;min-width:0}
+.np small{font-size:10px;letter-spacing:.2em;color:var(--c);font-weight:800}
+.np div{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .sub{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:3px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--k));transition:width .3s linear}
+.time{font-size:11px;color:var(--muted);align-self:flex-end;padding-bottom:2px}
+.player-box iframe{display:block;width:100%;height:240px;border:0;border-radius:12px;background:#160c28}
+.credit{display:flex;justify-content:space-between;gap:10px;padding:10px 4px 2px;font-size:11px;color:var(--muted)}
+.credit a:first-child{color:var(--k);font-weight:700}
+
+/* ---------- 섹션 공통 ---------- */
+section{padding:44px 0 8px}
+.side{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.side .s{font-size:11px;font-weight:900;letter-spacing:.2em;color:var(--bg);background:linear-gradient(90deg,var(--c),var(--p));padding:4px 8px;border-radius:3px}
+.side h2{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.side .cnt{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+
+/* 경력 (타임라인) */
+.timeline{list-style:none;position:relative;padding-left:22px}
+.timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--k),var(--p),rgba(139,92,255,.1))}
+.timeline li{position:relative;padding:0 0 18px}
+.timeline li::before{content:"";position:absolute;left:-22px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--k);box-shadow:0 0 10px rgba(255,62,165,.6)}
+.timeline .yr{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--c);letter-spacing:.06em}
+.timeline b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.timeline .tg{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+.tg span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+.tg span.main{color:var(--c);border-color:rgba(62,224,255,.4)}
+.tg span.res{color:#c9b4ff;border-color:rgba(139,92,255,.45)}
+.tg span.plan{color:var(--k);border-color:rgba(255,62,165,.45)}
+
+/* 트랙리스트 (행사) */
+.tracks{list-style:none;counter-reset:t}
+.tracks>li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.tracks>li::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted)}
+.tracks b{font-size:15px;letter-spacing:-.01em;line-height:1.4}
+.tracks p{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+.tracks .dur{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--c);letter-spacing:.04em;white-space:nowrap}
+.tracks>li.hide{display:none}
+.more{width:100%;margin-top:12px;padding:13px;border-radius:12px;border:1px dashed var(--line);background:none;font-size:13px;font-weight:700;color:var(--muted)}
+
+/* 파티 그룹 */
+.feat{border:1px solid rgba(255,62,165,.4);border-radius:18px;padding:16px 16px 6px;background:linear-gradient(135deg,rgba(255,62,165,.12),rgba(139,92,255,.08))}
+.feat .hd small{font-size:10px;letter-spacing:.2em;color:var(--k);font-weight:900}
+.feat .hd b{display:block;font-size:22px;font-weight:900;letter-spacing:-.03em}
+.feat .hd p{font-size:13px;color:#d5c9ee;margin-top:2px}
+.plist{list-style:none;margin-top:8px}
+.plist li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.plist li b{font-size:14px;font-weight:700;line-height:1.4}
+.plist li small{display:block;font-size:12px;color:var(--muted)}
+.plist li .d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--c);white-space:nowrap}
+
+.groups{margin-top:10px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:16px 28px 16px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:300;color:var(--k);transition:transform .2s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+summary .gt{display:flex;align-items:baseline;gap:8px}
+summary .gt b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+summary .gt i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+summary .tg{margin-top:4px;display:flex;gap:6px;flex-wrap:wrap}
+details .plist{margin:0 0 10px}
+
+/* 레슨 연결 */
+.cross{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid rgba(62,224,255,.35);border-radius:18px;padding:15px 18px;background:rgba(62,224,255,.06)}
+.cross small{display:block;font-size:11px;color:var(--c);letter-spacing:.14em;font-weight:800}
+.cross b{font-size:15px}
+.cross i{font-style:normal;color:var(--c);font-size:18px}
+
+footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.2em}
+
+/* 하단 고정 버튼 */
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.cta-row{display:flex;gap:8px;max-width:480px;margin:0 auto}
+.cta{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:999px;font-weight:900;font-size:15px;letter-spacing:-.01em}
+.cta svg{width:20px;height:20px;flex:none}
+.cta.ig{background:linear-gradient(90deg,var(--p),var(--k));box-shadow:0 8px 30px rgba(255,62,165,.4);color:#fff}
+.cta.mail{background:rgba(255,255,255,.08);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<!-- ============ 앨범 커버 ============ -->
+<header class="wrap">
+  <div class="top"><span>DJ VERT</span><span>ARTIST PROFILE · 2026</span></div>
+  <div class="cover-wrap">
+    <div class="lp" aria-hidden="true"></div>
+    <div class="cover">
+      <!-- ✏️ 대표 사진: 다른 사진 쓰려면 파일명만 바꾸기 -->
+      <img src="https://dj-vert.github.io/images/cover.jpg" alt="DJ VERT" onerror="this.remove()">
+      <div class="shade"></div>
+      <span class="badge">OPEN FORMAT</span>
+      <div class="ttl"><span>SINCE 2011 · SEOUL, KOREA</span><b>DJ<br>VERT</b></div>
+    </div>
+  </div>
+
+  <!-- ✏️ 기본 정보 -->
+  <div class="artist">
+    <div class="avatar"><div style="background-image:url(https://dj-vert.github.io/images/profile.jpg)"></div></div>
+    <div>
+      <div class="role">PROFESSIONAL DJ</div>
+      <h1>DJ Vert<small>강현구</small></h1>
+      <span class="since">15 YEARS · SINCE 2011</span>
+    </div>
+  </div>
+  <p class="bio">2011년부터 15년간 <em>클럽 · 행사 · 파티</em> 무대에서 활동해 온 올장르(Open Format) DJ입니다. 대학 축제 메인 스테이지부터 트레일러닝 대회, 라운지와 클럽 레지던시까지 — 현장에 맞는 음악으로 분위기를 만듭니다.</p>
+  <div class="genres"><span>EDM</span><span>K-Pop</span><span>Hip-hop</span><span>Nu-Disco</span><span>House</span><span>+ All Kinds</span></div>
+  <div class="meta">
+    <span>📍 Seoul, Korea</span>
+    <span>✉️ <a href="mailto:dj_vert@naver.com">dj_vert@naver.com</a></span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>15Y</b><span>CAREER</span></div>
+    <div class="stat"><b id="nEvents">–</b><span>EVENTS</span></div>
+    <div class="stat"><b id="nParties">–</b><span>PARTIES</span></div>
+  </div>
+
+  <div class="links">
+    <a class="chip" href="https://instagram.com/dj_vert" target="_blank" rel="noopener">Instagram</a>
+    <a class="chip" href="https://soundcloud.com/djvertt" target="_blank" rel="noopener">SoundCloud</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 믹스셋 플레이어 ============ -->
+  <div class="player-box">
+    <div class="player">
+      <button class="play" id="scPlay" aria-label="재생/일시정지"></button>
+      <div class="np">
+        <small id="scState">NOW PLAYING</small>
+        <div id="scTitle">UK Garage &amp; DnB Mix 2026</div>
+        <span class="sub">DJ VERT Live Set @ 5-3 Station Seoul</span>
+        <div class="bar"><i id="scBar"></i></div>
+      </div>
+      <span class="time mono" id="scTime">--:--</span>
+    </div>
+    <iframe id="scWidget" title="DJ VERT SoundCloud" scrolling="no" frameborder="no" allow="autoplay; encrypted-media"
+      src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2447202030&color=%23ff3ea5&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
+    <div class="credit">
+      <a href="https://soundcloud.com/5-3station/uk-garage-dnb-mix-2026-dj-vert" target="_blank" rel="noopener">SoundCloud에서 듣기 ↗</a>
+      <a href="https://soundcloud.com/5-3station" target="_blank" rel="noopener">5-3 Station, Seoul</a>
+    </div>
+  </div>
+
+  <!-- ============ 근무 경력 ============ -->
+  <section>
+    <div class="side"><span class="s">SIDE A</span><h2>근무 경력</h2><span class="cnt" id="cRes"></span></div>
+    <ol class="timeline" id="residency"></ol>
+  </section>
+
+  <!-- ============ 행사 이력 ============ -->
+  <section>
+    <div class="side"><span class="s">SIDE B</span><h2>행사 이력</h2><span class="cnt" id="cEv"></span></div>
+    <ol class="tracks" id="events"></ol>
+    <button class="more" id="evMore">전체 보기 ↓</button>
+  </section>
+
+  <!-- ============ 파티 이력 ============ -->
+  <section>
+    <div class="side"><span class="s">BONUS</span><h2>파티 이력</h2><span class="cnt" id="cPa"></span></div>
+    <div id="parties"></div>
+  </section>
+
+  <!-- ============ 레슨 연결 ============ -->
+  <section>
+    <div class="side"><span class="s">LESSON</span><h2>DJ VERT에게 배우기</h2></div>
+    <a class="cross" href="../1dayclass/"><div><small>ONE DAY CLASS</small><b>원데이 클래스 · 나만의 믹스셋 만들기</b></div><i>→</i></a>
+    <a class="cross" href="../lesson/"><div><small>ONE MONTH COURSE</small><b>한 달(4회) 레슨 · 실제 믹싱 플레이 완성</b></div><i>→</i></a>
+  </section>
+
+</main>
+
+<footer>℗ 2026 DJ VERT · ALL MIXES RESERVED</footer>
+
+<!-- ✏️ 하단 고정 버튼: 왼쪽 인스타 DM, 오른쪽 이메일 -->
+<div class="cta-bar"><div class="cta-row">
+  <a class="cta ig" data-dm target="_blank" rel="noopener" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>섭외 · DM 문의
+  </a>
+  <a class="cta mail" href="mailto:dj_vert@naver.com">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>이메일
+  </a>
+</div></div>
+
+<script>
+  /* ✏️ 인스타그램 아이디 (@ 빼고) */
+  const INSTAGRAM_ID = "dj_vert";
+
+  /* =====================================================
+     ✏️ 이력 데이터 — 여기만 고치면 페이지에 자동 반영돼요
+     ===================================================== */
+
+  /* 근무 경력: [기간, 근무지, 유형, 역할] — 최신순 */
+  const RESIDENCY = [
+    ["2022 – 2024", "SODIS",       "Lounge Pub",  "Resident DJ"],
+    ["2019 – 2020", "Al’mang",     "Lounge Pub",  "Resident DJ"],
+    ["2018",        "BubiBubi",    "Club",        "Resident DJ"],
+    ["2017 – 2018", "Hidden:Code", "Lounge Club", "Main DJ"],
+    ["2016 – 2018", "BAMBAM",      "Club",        "Resident DJ"],
+    ["2012 – 2014", "PLAN:B",      "Lounge Club", "Main DJ"],
+  ];
+
+  /* 행사 이력: [날짜, 행사명, 영문명] — 최신순 */
+  const EVENTS = [
+    ["2026.10", "제2회 영덕블루로드 & 코리아둘레길 트레일런", "2nd Yeongdeok Blue Road & Korea Dulle-gil Trail Run"],
+    ["2026.07", "의자레이스 (시디즈 x 클투)", "Chair Race (SIDIZ x cltoo)"],
+    ["2026.06", "KOREA 50K 트레일러닝 (춘천)", "2026 KOREA 50K CC"],
+    ["2026.04", "KOREA 50K 트레일러닝 (동두천)", "2026 KOREA 50K DDC"],
+    ["2025.09", "원주 치악산 트레일러닝", "2025 WCTR"],
+    ["2025.04", "KOREA 50K 트레일러닝 (동두천)", "2025 KOREA 50K DDC"],
+    ["2019.09", "경기대 대동제 메인스테이지", "2019 KGU Autumn Festival Main Stage"],
+    ["2019.02", "제10회 마산 봉화민족문화제", "The 10th Masan Bonghwa National Culture Festival"],
+    ["2019.02", "경기대 새내기배움터 메인스테이지", "KGU 19Y Freshman OT Main Stage"],
+    ["2018.10", "강남대 대동제 서브스테이지", "2018 Kangnam Univ. Festival Sub Stage"],
+    ["2018.10", "수원여대 대동제 서브스테이지", "2018 SWWU Festival Sub Stage"],
+    ["2018.10", "아주대 대동제 서브스테이지", "2018 Ajou Univ. Festival Sub Stage"],
+    ["2018.09", "부여 백제문화제", "Buyeo Baekje Cultural Festival"],
+    ["2018.09", "경기대 대동제 메인스테이지", "2018 KGU Autumn Festival Main Stage"],
+    ["2018.02", "경기대 새내기배움터 메인스테이지", "KGU 18Y Freshman OT Main Stage"],
+    ["2017.10", "아주대 대동제 서브스테이지", "2017 Ajou Univ. Festival Sub Stage"],
+    ["2017.09", "경기대 대동제 메인스테이지", "2017 KGU Autumn Festival Main Stage"],
+    ["2017.06", "BEAT 애프터파티", "BEAT After Party"],
+    ["2017.02", "경기대 새내기배움터 메인스테이지", "KGU 17Y Freshman OT Main Stage"],
+  ];
+  const EVENTS_SHOW = 8; // 처음에 보여줄 행사 개수
+
+  /* 파티 이력: 장소(시리즈)별 묶음. items = [날짜, 파티명, 장소(선택)]
+     featured: true 인 묶음은 맨 위에 크게 보여요 */
+  const PARTIES = [
+    { name: "UNI:Vert", featured: true, period: "2025 –",
+      desc: "DJ VERT 수강생들과 함께 만드는 파티 시리즈",
+      roles: ["기획", "Main DJ"],
+      items: [
+        ["2026.07", "UNI:Vert 2기 발표회", "Club Freebird 클럽 프리버드"],
+        ["", "UNI:Vert X 감각의제국 / 린스나이트", "GamGook 감각의제국"],
+        ["", "UNI:Vert X 감각의제국 / 탑골 EDM Party", "GamGook 감각의제국"],
+        ["", "UNI:Vert X 감각의제국 / Happy New Year Party", "GamGook 감각의제국"],
+        ["", "UNI:Vert X Insomnia / Men:hera Party", "Insomnia 인썸니아"],
+        ["", "UNI:Vert X Insomnia / Flirting Party", "Insomnia 인썸니아"],
+        ["2025.07", "UNI:Vert 1기 발표회", "HANGAROUND Lounge 서성"],
+      ]},
+    { name: "SODIS", period: "2023", roles: ["기획", "Main DJ"],
+      items: [["2023", "Sodis X Vert Party"]] },
+    { name: "MayDay in Naju", period: "2022", roles: ["Resident DJ"],
+      items: [["2022", "MayDay Open Party"]] },
+    { name: "Hidden:Code", period: "2017", roles: ["기획", "Main DJ"],
+      items: [["2017", "FAREWELL Party"], ["2017", "Halloween Party"]] },
+    { name: "BAMBAM", period: "2016 – 2018", roles: ["Resident DJ"],
+      items: [
+        ["2018", "FIRST LOVE Party"],
+        ["2017", "X-MAS Party"], ["2017", "Welcoming Party"], ["2017", "Bikini Party"], ["2017", "Happy New Year Party"],
+        ["2016", "Halloween Party"], ["2016", "Plastic Beauty Party"], ["2016", "처음처럼 Party"], ["2016", "BAMBAM 4th Anniversary Party"],
+        ["2016", "X-Rated Party"], ["2016", "School Look Party"], ["2016", "Touch Me Party"], ["2016", "All Night Hello Solo"],
+        ["2016", "Heal Summer Party"], ["2016", "Welcoming Party"], ["2016", "Happy New Year Party"],
+      ]},
+    { name: "PLAN:B", period: "2012 – 2013", roles: ["Main DJ"],
+      items: [
+        ["2013", "Golden Era Party"], ["2013", "Halloween Party"], ["2013", "Welcoming Party"], ["2013", "Black & White Party"], ["2013", "Touch Me Party"],
+        ["2012", "X-MAS Party"], ["2012", "Back to the School"], ["2012", "Free Cocktail Party"], ["2012", "Open the MIC"],
+        ["2012", "Back to the Future Party"], ["2012", "Time Machine Party"],
+      ]},
+  ];
+
+  /* ===================== 아래는 수정할 필요 없어요 ===================== */
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const roleTag = r => `<span class="${r === "Main DJ" ? "main" : r === "기획" ? "plan" : "res"}">${esc(r)}</span>`;
+
+  document.querySelectorAll("[data-dm]").forEach(a => { a.href = "https://ig.me/m/" + INSTAGRAM_ID; });
+
+  // 근무 경력
+  document.getElementById("residency").innerHTML = RESIDENCY.map(([y, n, t, r]) =>
+    `<li><span class="yr">${esc(y)}</span><b>${esc(n)}</b><div class="tg"><span>${esc(t)}</span>${roleTag(r)}</div></li>`).join("");
+  document.getElementById("cRes").textContent = RESIDENCY.length + " VENUES";
+
+  // 행사 이력
+  const evList = document.getElementById("events");
+  evList.innerHTML = EVENTS.map(([d, ko, en], i) =>
+    `<li${i >= EVENTS_SHOW ? ' class="hide"' : ""}><div><b>${esc(ko)}</b><p>${esc(en)}</p></div><span class="dur">${esc(d)}</span></li>`).join("");
+  const more = document.getElementById("evMore");
+  if (EVENTS.length <= EVENTS_SHOW) more.remove();
+  else more.addEventListener("click", () => { evList.querySelectorAll(".hide").forEach(li => li.classList.remove("hide")); more.remove(); });
+  document.getElementById("cEv").textContent = EVENTS.length + " EVENTS";
+  document.getElementById("nEvents").textContent = EVENTS.length;
+
+  // 파티 이력
+  const pItem = ([d, n, v]) => `<li><div><b>${esc(n)}</b>${v ? `<small>${esc(v)}</small>` : ""}</div><span class="d">${esc(d)}</span></li>`;
+  const feat = PARTIES.filter(g => g.featured), rest = PARTIES.filter(g => !g.featured);
+  document.getElementById("parties").innerHTML =
+    feat.map(g => `<div class="feat"><div class="hd"><small>PARTY SERIES · ${esc(g.period)}</small><b>${esc(g.name)}</b>${g.desc ? `<p>${esc(g.desc)}</p>` : ""}<div class="tg" style="margin-top:6px">${g.roles.map(roleTag).join("")}</div></div><ul class="plist">${g.items.map(pItem).join("")}</ul></div>`).join("") +
+    `<div class="groups">` + rest.map(g =>
+      `<details><summary><div class="gt"><b>${esc(g.name)}</b><i>${esc(g.period)} · ${g.items.length}</i></div><div class="tg">${g.roles.map(roleTag).join("")}</div></summary><ul class="plist">${g.items.map(pItem).join("")}</ul></details>`).join("") + `</div>`;
+  const nP = PARTIES.reduce((s, g) => s + g.items.length, 0);
+  document.getElementById("cPa").textContent = nP + " PARTIES";
+  document.getElementById("nParties").textContent = nP;
+
+  /* ---------- 사운드클라우드 플레이어 연동 ---------- */
+  (function(){
+    const iframe = document.getElementById("scWidget");
+    const btn = document.getElementById("scPlay");
+    const bar = document.getElementById("scBar");
+    const time = document.getElementById("scTime");
+    const state = document.getElementById("scState");
+    const fmt = ms => { const t = Math.floor(ms/1000); const h = Math.floor(t/3600), m = Math.floor(t%3600/60), sec = String(t%60).padStart(2,"0"); return h ? h+":"+String(m).padStart(2,"0")+":"+sec : m+":"+sec; };
+    const s = document.createElement("script");
+    s.src = "https://w.soundcloud.com/player/api.js";
+    s.onload = () => {
+      try {
+        const w = SC.Widget(iframe);
+        let dur = 0;
+        w.bind(SC.Widget.Events.READY, () => {
+          w.getDuration(d => { dur = d; time.textContent = fmt(d); });
+          btn.addEventListener("click", () => w.toggle());
+        });
+        w.bind(SC.Widget.Events.PLAY,  () => { btn.classList.add("on"); state.textContent = "NOW PLAYING"; });
+        w.bind(SC.Widget.Events.PAUSE, () => { btn.classList.remove("on"); state.textContent = "PAUSED"; });
+        w.bind(SC.Widget.Events.FINISH,() => { btn.classList.remove("on"); bar.style.width = "0"; });
+        w.bind(SC.Widget.Events.PLAY_PROGRESS, e => {
+          if (dur) bar.style.width = (e.currentPosition / dur * 100) + "%";
+          time.textContent = fmt(e.currentPosition);
+        });
+      } catch (e) {}
+    };
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>
