@@ -29,7 +29,7 @@
 html,body{overflow-x:hidden}
 body{
   font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:110px;
+  background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:110px;word-break:keep-all;
   background-image:radial-gradient(70% 35% at 100% 0%,rgba(139,92,255,.4),transparent),radial-gradient(60% 30% at 0% 45%,rgba(255,62,165,.16),transparent);
 }
 .wrap{max-width:520px;margin:0 auto;padding:0 20px}
@@ -115,6 +115,7 @@ section{padding:44px 0 8px}
 .avatar div{width:100%;height:100%;border-radius:50%;background:#1a1030 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#6b5690}
 .artist h3{font-size:24px;font-weight:900;letter-spacing:-.03em}
 .artist .g{font-size:11px;color:var(--c);letter-spacing:.1em;font-weight:700;line-height:1.5}
+.artist .since{display:inline-block;margin-top:4px;font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--k);border:1px solid rgba(255,62,165,.5);border-radius:3px;padding:2px 6px}
 .artist p{font-size:14px;color:#d5c9ee;margin-top:6px}
 .links{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .chip{font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
@@ -181,7 +182,8 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
         <!-- ✏️ 장르 / 소개 -->
         <div class="g">ALL KINDS — EDM · HIP-HOP · DISCO · HOUSE &amp; MORE</div>
         <h3>DJ VERT</h3>
-        <p>신도림 개인 스튜디오에서 1:1로 DJ를 가르치고 있어요.</p>
+        <div class="since">15 YEARS · SINCE 2011</div>
+        <p>2011년부터 15년간 행사·파티 현장에서 활동해 온 오픈 포맷 DJ예요. 신도림 개인 스튜디오에서 1:1로 직접 가르쳐요.</p>
       </div>
     </div>
     <div class="links">
@@ -218,7 +220,7 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
     <div class="side"><span class="s">CURRICULUM</span><h2>강의 커리큘럼</h2></div>
     <!-- ✏️ 수업 순서 -->
     <ol class="tracks">
-      <li><div><b>장비와 친해지기</b><p>XDJ-XZ 구성, 볼륨·EQ·필터</p></div><span class="dur">15:00</span></li>
+      <li><div><b>장비와 친해지기</b><p>디제이 장비 구성, 볼륨·EQ·필터</p></div><span class="dur">15:00</span></li>
       <li><div><b>비트 맞추기</b><p>두 곡의 박자를 맞추는 비트매칭</p></div><span class="dur">20:00</span></li>
       <li><div><b>곡 이어 붙이기</b><p>자연스러운 트랜지션</p></div><span class="dur">15:00</span></li>
       <li><div><b>나만의 미니 믹스셋</b><p>처음부터 끝까지 직접 플레이</p></div><span class="dur">10:00</span></li>
