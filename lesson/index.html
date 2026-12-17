@@ -344,8 +344,8 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
       <div>
         <div class="g">ALL KINDS — EDM · HIP-HOP · DISCO · HOUSE &amp; MORE</div>
         <h3>DJ VERT</h3>
-        <div class="since">15 YEARS · SINCE 2011</div>
-        <p>2011년부터 15년간 행사, 클럽, 파티에서 활동해 온 모든 장르 플레이가 가능한 DJ Vert입니다.<br>신도림역 인근 개인 작업실에서 레슨 진행하고 있습니다.</p>
+        <div class="since"><span data-years>15</span> YEARS · SINCE 2011</div>
+        <p>2011년부터 <span data-years>15</span>년간 행사, 클럽, 파티에서 활동해 온 모든 장르 플레이가 가능한 DJ Vert입니다.<br>신도림역 인근 개인 작업실에서 레슨 진행하고 있습니다.</p>
       </div>
     </div>
     <div class="links">
@@ -444,6 +444,8 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
 <script>
   /* ✏️ 인스타그램 아이디 (@ 빼고) */
   const INSTAGRAM_ID = "dj_vert";
+  /* 활동 연차 자동 계산: 매년 1월 1일에 1씩 올라가요 */
+  document.querySelectorAll("[data-years]").forEach(el => { el.textContent = new Date().getFullYear() - 2011; });
   document.querySelectorAll("[data-dm]").forEach(a => { a.href = "https://ig.me/m/" + INSTAGRAM_ID; });
 
   /* ---------- 사운드클라우드 플레이어 연동 ---------- */
