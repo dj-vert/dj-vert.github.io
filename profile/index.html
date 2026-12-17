@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
 .stat b{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em;background:linear-gradient(90deg,var(--c),var(--k));-webkit-background-clip:text;color:transparent}
-.stat span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.08em}
+.stat>span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.08em}
 
 .links{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
 .chip{font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
@@ -217,10 +217,11 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
     <div>
       <div class="role">PROFESSIONAL DJ</div>
       <h1>DJ Vert<small>강현구</small></h1>
-      <span class="since">15 YEARS · SINCE 2011</span>
+      <span class="since"><span data-years>15</span> YEARS · SINCE 2011</span>
     </div>
   </div>
-  <p class="bio">2011년부터 15년간 <em>클럽 · 행사 · 파티</em> 무대에서 활동해 온 올장르(Open Format) DJ입니다. 대학 축제 메인 스테이지부터 트레일러닝 대회, 라운지와 클럽 레지던시까지 — 현장에 맞는 음악으로 분위기를 만듭니다.</p>
+  <!-- ✏️ 소개 문구. <span data-years> 숫자는 (올해 - 2011)로 자동 계산돼요 -->
+  <p class="bio">2011년부터 <span data-years>15</span>년간 <em>클럽, 행사, 파티</em>에서 활동해 온 올&nbsp;카인드 DJ Vert입니다.</p>
   <div class="genres"><span>EDM</span><span>K-Pop</span><span>Hip-hop</span><span>Nu-Disco</span><span>House</span><span>+ All Kinds</span></div>
   <div class="meta">
     <span>📍 Seoul, Korea</span>
@@ -228,7 +229,7 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
   </div>
 
   <div class="stats">
-    <div class="stat"><b>15Y</b><span>CAREER</span></div>
+    <div class="stat"><b><span data-years>15</span>Y</b><span>CAREER</span></div>
     <div class="stat"><b id="nEvents">–</b><span>EVENTS</span></div>
     <div class="stat"><b id="nParties">–</b><span>PARTIES</span></div>
   </div>
@@ -424,6 +425,8 @@ footer{padding:40px 0 10px;text-align:center;color:var(--muted);font-size:11px;l
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const roleTag = r => `<span class="${r === "Main DJ" ? "main" : r === "기획" ? "plan" : "res"}">${esc(r)}</span>`;
 
+  /* 활동 연차 자동 계산: 매년 1월 1일에 1씩 올라가요 */
+  document.querySelectorAll("[data-years]").forEach(el => { el.textContent = new Date().getFullYear() - 2011; });
   document.querySelectorAll("[data-dm]").forEach(a => { a.href = "https://ig.me/m/" + INSTAGRAM_ID; });
 
   function render(RES, EVS, PARTY) {
